@@ -808,12 +808,14 @@
 			//// renamable title --> ////
 
 			function renamableRegisterActions() {
+				$(".renameable").off('dblclick');
 				$(".renameable").on('dblclick', function () {
 					var oriVal;
 					var titleDiv = $(this);
 					if (titleDiv.text()){
 						oriVal = titleDiv.text();
 					}
+
 					titleDiv.text("");
 					$("<input type='text' value='"+ oriVal + "' maxlength='40'>").appendTo(this).focus().change(function() {
 						titleDiv.text($(this).val());
@@ -821,6 +823,7 @@
 
 				});
 
+				$(".renameable").off('focusout', '> input');
 				$(".renameable").on('focusout', '> input', function () {
 					var newAltTitle = $(this);
 					// newAltTitle.parent().text(newAltTitle.val() || oriVal);
