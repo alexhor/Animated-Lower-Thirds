@@ -1112,11 +1112,6 @@
 				    	}
 				});
 			}
-			//Initialize Memory Slots System for each animated lower third
-			for (let i = 0; i < alt_data_array.length; i++) {
-				var alt_data = alt_data_array[i];
-				memorySlotsSystem(`#alt-${alt_data.index}-memory-slots`, `#alt-${alt_data.index}-name`, `#alt-${alt_data.index}-info`, `#alt-${alt_data.index}-logo-preview`);
-			}
 
 			function jumpNextSlot(memory_slot, name, info, logo, alt_waiting_time) {
 				let find_next = false;
@@ -1209,17 +1204,6 @@
 			//// <-- Memory Slots System ////
 			/////////////////////////////////
 			//// Buttons -->             ////
-
-			//Button to clear fields
-			for (var i = 0; i < alt_data_array.length; i++) {
-				var alt_data = alt_data_array[i];
-				$("#alt-" + alt_data.index + "-clean-inputs").click(function(){
-					$("#alt-" + alt_data.index + "-name:text").val("").change();
-					$("#alt-" + alt_data.index + "-info:text").val("").change();
-					var alt_logo_default = $("#alt-" + alt_data.index + "-logo-default").attr("src");
-					$("#alt-" + alt_data.index + "-logo-preview").attr("src", alt_logo_default).change();
-				});
-			}
 
 			//Open Preview screen
 			$("#toggle-preview").click(function(){
@@ -1896,7 +1880,7 @@
 						$(this).attr('src', alt_data.logo_default);
 					}
 				});
-
+				
 				$('#alt_' + alt_data.index + ' .slot-storable').each(function(){    
 					var id = $(this).attr('id').replace('alt-' + alt_data.index + '-', '');
 					var value = alt_data[id];
@@ -1920,6 +1904,18 @@
 					if (value) {
 						$(this).text(value);
 					}
+				});
+
+				//Initialize Memory Slots System for each animated lower third
+				memorySlotsSystem(`#alt-${alt_data.index}-memory-slots`, `#alt-${alt_data.index}-name`, `#alt-${alt_data.index}-info`, `#alt-${alt_data.index}-logo-preview`);
+				
+
+				//Button to clear fields
+				$("#alt-" + alt_data.index + "-clean-inputs").click(function(){
+					$("#alt-" + alt_data.index + "-name:text").val("").change();
+					$("#alt-" + alt_data.index + "-info:text").val("").change();
+					var alt_logo_default = $("#alt-" + alt_data.index + "-logo-default").attr("src");
+					$("#alt-" + alt_data.index + "-logo-preview").attr("src", alt_logo_default).change();
 				});
 
 				registerControlPanelClicks();
@@ -2009,7 +2005,7 @@
 					$(this).parent().find('input').change()
 				});
 
-				$('#alt-main-config-content .slot-number').on('click',function(e){
+				$('.slot-number').on('click',function(e){
 					// Lanza evento de cambio de los divs hermanos
 					$(this).siblings('.slot-storable').change();
 				});
@@ -2078,36 +2074,40 @@
 	        	alt_data_array.forEach(alt_data => {
 					$('#alt_' + alt_data.index + ' .storable').change(function(){
 						refreshData();
-						var id = $(this).attr('id');
+						var id = $(this).attr('id').replace('alt-' + alt_data.index + '-', '');
 						var value = $(this).val();
-						alt_data[id] = value
+						alt_data[id] = value;
+						localStorage.setItem("alt_data_array", JSON.stringify(alt_data_array));
 					});
 
 					// Update while input (text or number) is changed
 					$('#alt_' + alt_data.index + ' :input[type=text], #alt_' + alt_data.index + ' :input[type=number]').on('input',function(e){
 						refreshData();
-						var id = $(this).attr('id');
+						var id = $(this).attr('id').replace('alt-' + alt_data.index + '-', '');
 						var value = $(this).val();
-						alt_data[id] = value
+						alt_data[id] = value;
+						localStorage.setItem("alt_data_array", JSON.stringify(alt_data_array));
 					});
 
 					$('#alt_' + alt_data.index + ' .logo-storable').change(function(){
 						refreshData();
-						var id = $(this).attr('id');
+						var id = $(this).attr('id').replace('alt-' + alt_data.index + '-', '');
 						var value = $(this).attr('src');
-						alt_data[id] = value              
+						alt_data[id] = value;
+						localStorage.setItem("alt_data_array", JSON.stringify(alt_data_array));
 					});
-
+					
 					$('#alt_' + alt_data.index + ' .slot-storable, #alt_' + alt_data.index + ' .title-storable').change(function(){
 						refreshData();
-						var id = $(this).attr('id');
+						var id = $(this).attr('id').replace('alt-' + alt_data.index + '-', '');
 						var value = $(this).text();
-						alt_data[id] = value
+						alt_data[id] = value;
+						localStorage.setItem("alt_data_array", JSON.stringify(alt_data_array));
 					});
 
 					$('#alt_' + alt_data.index + ' .checkbox-storable').change(function(){
 						refreshData();
-						var id = $(this).attr('id');
+						var id = $(this).attr('id').replace('alt-' + alt_data.index + '-', '');
 						alt_data[id] = $(this).is(':checked');
 
 						// Check for a twin chekcbox
@@ -2116,24 +2116,26 @@
 							id = twin.attr('id');
 							alt_data[id] = twin.is(':checked');
 						}
+						localStorage.setItem("alt_data_array", JSON.stringify(alt_data_array));
 					});
 
 					$('#alt_' + alt_data.index + ' .radio-storable').change(function(){
 						refreshData();
 						var radio_name = $(this).attr('name');
 						$(':input[name=' + radio_name + ']').each(function(){
-							var id = $(this).attr('id');
+							var id = $(this).attr('id').replace('alt-' + alt_data.index + '-', '');
 							alt_data[id] = $(this).is(':checked');
 						});
+						localStorage.setItem("alt_data_array", JSON.stringify(alt_data_array));
 					});
 
 					$('#alt_' + alt_data.index + ' .font-storable, #alt_' + alt_data.index + ' .select-settings-storable').change(function(){
 						refreshData();
-						var id =  $(this).attr('id');
+						var id = $(this).attr('id').replace('alt-' + alt_data.index + '-', '');
 						alt_data[id] = this.value;
+						localStorage.setItem("alt_data_array", JSON.stringify(alt_data_array));
 					});
 				});
-				localStorage.setItem("alt_data_array", JSON.stringify(alt_data_array));
 			}
 
 			function refreshData() {
