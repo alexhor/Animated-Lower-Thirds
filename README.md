@@ -21,3 +21,7 @@ If you like the extension and you want to support the development - please consi
 
 ## License.
 The Animated Lower Thirds source code is made available under the [MIT license](https://github.com/noeal-dac/Animated-Lower-Thrids/blob/master/LICENSE).
+
+# Start OBS with debugging console
+`/Applications/OBS.app/Contents/MacOS/OBS --remote-debugging-port=9222 --remote-allow-origins=http://localhost:9222`
+Then console can be accessed using [http://localhost:9222/] in Chrome.
