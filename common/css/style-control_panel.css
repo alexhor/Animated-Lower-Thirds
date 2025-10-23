@@ -648,7 +648,7 @@ input#alt-4-name, input#alt-4-info {
     border: var(--obs-field-border);
     box-sizing: border-box;
     height: 23px;
-    width: 155px;
+    width: 160px;
     display: inline-flex;
     justify-content: flex-end;
 }
