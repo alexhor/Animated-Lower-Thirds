@@ -467,39 +467,39 @@
 			const default_lower_third_count = 2;
 			const default_memory_slot_count = 10;
 
-			function loadDefaultValues() {
-				$("[id^=alt-][id$=-style]").val(default_style);
-				$("[id^=alt-][id$=-size]").val(default_size);
-				$("[id^=alt-][id$=-margin-h]").val(default_margin_h);
-				$("[id^=alt-][id$=-margin-v]").val(default_margin_v);
+			function loadDefaultValues(alt_index) {
+				$("[id=alt-" + alt_index + "-style]").val(default_style);
+				$("[id=alt-" + alt_index + "-size]").val(default_size);
+				$("[id=alt-" + alt_index + "-margin-h]").val(default_margin_h);
+				$("[id=alt-" + alt_index + "-margin-v]").val(default_margin_v);
 
-				$("[id^=alt-][id$=-inverse-ratio]").val(default_inverse_ratio);
-				$("[id^=alt-][id$=-line-spacing]").val(default_line_spacing);
+				$("[id=alt-" + alt_index + "-inverse-ratio]").val(default_inverse_ratio);
+				$("[id=alt-" + alt_index + "-line-spacing]").val(default_line_spacing);
 
-				$("[id^=alt-][id$=-logo]").prop('checked', default_logo);
-				$("[id^=alt-][id$=-logo-size]").val(default_logo_size);
-				$("[id^=alt-][id$=-shadow]").prop('checked', default_shadow);
-				$("[id^=alt-][id$=-shadow-amount]").val(default_shadow_amount);
-				$("[id^=alt-][id$=-background]").val('checked', default_background);
-				$("[id^=alt-][id$=-style-color-1]").val(default_style_color_1);
-				$("[id^=alt-][id$=-style-color-2]").val(default_style_color_2);
+				$("[id=alt-" + alt_index + "-logo]").prop('checked', default_logo);
+				$("[id=alt-" + alt_index + "-logo-size]").val(default_logo_size);
+				$("[id=alt-" + alt_index + "-shadow]").prop('checked', default_shadow);
+				$("[id=alt-" + alt_index + "-shadow-amount]").val(default_shadow_amount);
+				$("[id=alt-" + alt_index + "-background]").val('checked', default_background);
+				$("[id=alt-" + alt_index + "-style-color-1]").val(default_style_color_1);
+				$("[id=alt-" + alt_index + "-style-color-2]").val(default_style_color_2);
 
-				$("[id^=alt-][id$=-corners]").val(default_corners);
-				$("[id^=alt-][id$=-border-thickness]").prop('checked', default_border_thickness);
-				$("[id^=alt-][id$=-border-thickness-amount]").val(default_border_thickness_amount);
-				$("[id^=alt-][id$=-border-color]").prop('checked', default_border_color);
-				$("[id^=alt-][id$=-style-color-3]").val(default_style_color_3);
-				$("[id^=alt-][id$=-style-color-4]").val(default_style_color_4);
+				$("[id=alt-" + alt_index + "-corners]").val(default_corners);
+				$("[id=alt-" + alt_index + "-border-thickness]").prop('checked', default_border_thickness);
+				$("[id=alt-" + alt_index + "-border-thickness-amount]").val(default_border_thickness_amount);
+				$("[id=alt-" + alt_index + "-border-color]").prop('checked', default_border_color);
+				$("[id=alt-" + alt_index + "-style-color-3]").val(default_style_color_3);
+				$("[id=alt-" + alt_index + "-style-color-4]").val(default_style_color_4);
 
-				$("[id^=alt-][id$=-name-transform]").prop('checked', default_name_transform);
-				$("[id^=alt-][id$=-name-weight]").prop('checked', default_name_weight);
-				$("[id^=alt-][id$=-name-color]").val(default_name_color);
+				$("[id=alt-" + alt_index + "-name-transform]").prop('checked', default_name_transform);
+				$("[id=alt-" + alt_index + "-name-weight]").prop('checked', default_name_weight);
+				$("[id=alt-" + alt_index + "-name-color]").val(default_name_color);
 
-				$("[id^=alt-][id$=-info-transform]").prop('checked', default_info_transform);
-				$("[id^=alt-][id$=-info-weight]").prop('checked', default_info_weight);
-				$("[id^=alt-][id$=-info-color]").val(default_info_color);
+				$("[id=alt-" + alt_index + "-info-transform]").prop('checked', default_info_transform);
+				$("[id=alt-" + alt_index + "-info-weight]").prop('checked', default_info_weight);
+				$("[id=alt-" + alt_index + "-info-color]").val(default_info_color);
 
-				$("[id^=alt-][id$=-memory-slot-count]").val(default_memory_slot_count);
+				$("[id=alt-" + alt_index + "-memory-slot-count]").val(default_memory_slot_count);
 			}
 
 
@@ -1937,6 +1937,7 @@
 						var alt_data = getNewAltData();
 						buildAltPanel(alt_data);
 						alt_data_array.push(alt_data);
+						loadDefaultValues(alt_data.index);
 					}
 				}
 				// Load from storage
@@ -2152,7 +2153,6 @@
 			}
 
 			settingsTooltips();
-			loadDefaultValues();
 			loadData();
 			updateCustomFontList();
 			refreshData();
