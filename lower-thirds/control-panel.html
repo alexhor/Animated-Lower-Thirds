@@ -283,7 +283,7 @@
 								</div>										
 								<div>
 									<label class="config-btn">
-										<input class="checkbox-storable" type="checkbox" id="alt-{{index}}-shadows">
+										<input class="checkbox-storable" type="checkbox" id="alt-{{index}}-shadow">
 										<div class="icon-btn icon icon-shadow"></div>
 									</label>
 									<div class="number-input">
@@ -463,43 +463,72 @@
 			const default_info_transform = false;
 			const default_info_weight = false;
 			const default_info_color = '#8A8A8A';
+
+			const default_font = "'Open Sans', sans-serif";
 			
 			const default_lower_third_count = 2;
 			const default_memory_slot_count = 10;
 
+
 			function loadDefaultValues(alt_index) {
 				$("[id=alt-" + alt_index + "-style]").val(default_style);
+				$("[id=alt-" + alt_index + "-style]").change();
 				$("[id=alt-" + alt_index + "-size]").val(default_size);
+				$("[id=alt-" + alt_index + "-size]").change();
 				$("[id=alt-" + alt_index + "-margin-h]").val(default_margin_h);
+				$("[id=alt-" + alt_index + "-margin-h]").change();
 				$("[id=alt-" + alt_index + "-margin-v]").val(default_margin_v);
+				$("[id=alt-" + alt_index + "-margin-v]").change();
 
 				$("[id=alt-" + alt_index + "-inverse-ratio]").val(default_inverse_ratio);
+				$("[id=alt-" + alt_index + "-inverse-ratio]").change();
 				$("[id=alt-" + alt_index + "-line-spacing]").val(default_line_spacing);
+				$("[id=alt-" + alt_index + "-line-spacing]").change();
 
 				$("[id=alt-" + alt_index + "-logo]").prop('checked', default_logo);
+				$("[id=alt-" + alt_index + "-logo]").change();
 				$("[id=alt-" + alt_index + "-logo-size]").val(default_logo_size);
+				$("[id=alt-" + alt_index + "-logo-size]").change();
 				$("[id=alt-" + alt_index + "-shadow]").prop('checked', default_shadow);
+				$("[id=alt-" + alt_index + "-shadow]").change();
 				$("[id=alt-" + alt_index + "-shadow-amount]").val(default_shadow_amount);
-				$("[id=alt-" + alt_index + "-background]").val('checked', default_background);
+				$("[id=alt-" + alt_index + "-shadow-amount]").change();
+				$("[id=alt-" + alt_index + "-background]").prop('checked', default_background);
+				$("[id=alt-" + alt_index + "-background]").change();
 				$("[id=alt-" + alt_index + "-style-color-1]").val(default_style_color_1);
+				$("[id=alt-" + alt_index + "-style-color-1]").change();
 				$("[id=alt-" + alt_index + "-style-color-2]").val(default_style_color_2);
+				$("[id=alt-" + alt_index + "-style-color-2]").change();
 
 				$("[id=alt-" + alt_index + "-corners]").val(default_corners);
+				$("[id=alt-" + alt_index + "-corners]").change();
 				$("[id=alt-" + alt_index + "-border-thickness]").prop('checked', default_border_thickness);
+				$("[id=alt-" + alt_index + "-border-thickness]").change();
 				$("[id=alt-" + alt_index + "-border-thickness-amount]").val(default_border_thickness_amount);
+				$("[id=alt-" + alt_index + "-border-thickness-amount]").change();
 				$("[id=alt-" + alt_index + "-border-color]").prop('checked', default_border_color);
+				$("[id=alt-" + alt_index + "-border-color]").change();
 				$("[id=alt-" + alt_index + "-style-color-3]").val(default_style_color_3);
+				$("[id=alt-" + alt_index + "-style-color-3]").change();
 				$("[id=alt-" + alt_index + "-style-color-4]").val(default_style_color_4);
+				$("[id=alt-" + alt_index + "-style-color-4]").change();
 
 				$("[id=alt-" + alt_index + "-name-transform]").prop('checked', default_name_transform);
+				$("[id=alt-" + alt_index + "-name-transform]").change();
 				$("[id=alt-" + alt_index + "-name-weight]").prop('checked', default_name_weight);
+				$("[id=alt-" + alt_index + "-name-weight]").change();
 				$("[id=alt-" + alt_index + "-name-color]").val(default_name_color);
+				$("[id=alt-" + alt_index + "-name-color]").change();
 
 				$("[id=alt-" + alt_index + "-info-transform]").prop('checked', default_info_transform);
+				$("[id=alt-" + alt_index + "-info-transform]").change();
 				$("[id=alt-" + alt_index + "-info-weight]").prop('checked', default_info_weight);
+				$("[id=alt-" + alt_index + "-info-weight]").change();
 				$("[id=alt-" + alt_index + "-info-color]").val(default_info_color);
+				$("[id=alt-" + alt_index + "-info-color]").change();
 
 				$("[id=alt-" + alt_index + "-memory-slot-count]").val(default_memory_slot_count);
+				$("[id=alt-" + alt_index + "-memory-slot-count]").change();
 			}
 
 
@@ -603,28 +632,31 @@
 			var fontlist_urls = [];
 
 
-			//Load the list of stored Custom Fonts in the Main settings
-		    if(localStorage.getItem("customFonts") == null){
-				customFonts = 0;
-			} else {
-				customFonts = Number(localStorage.getItem("customFonts"));
-			}
-	
-			for (var i = 0; i < customFonts; i++) {
-				font_number = i + 1;
-				$('#custom-font-list ul').append('<li><div class="font-name-added slot-storable" id="font-name-added-' + font_number + '"></div><div class="font-url-added slot-storable" id="font-url-added-' + font_number + '"></div><div class="delete-font"><div class="icon icon-trash"></div></div></li>');
-			}
-
 			//On load
-			function updateCustomFontList() {			
-					//Update the fontlist array (name and urls)
-					$('#custom-font-list ul li').each(function(){
-						var font_name_to_add = $(this).children('.font-name-added').text();
-						var font_url_to_add = $(this).children('.font-url-added').text();
-						fontlist_names.push(font_name_to_add);
-						fontlist_urls.push(font_url_to_add);
-					});				
+			function updateCustomFontList() {
+				//Load the list of stored Custom Fonts in the Main settings
+				if(localStorage.getItem("customFonts") == null){
+					customFonts = 0;
+				} else {
+					customFonts = Number(localStorage.getItem("customFonts"));
+				}
+		
+				for (var i = 0; i < customFonts; i++) {
+					font_number = i + 1;
+					$('#custom-font-list ul').append('<li><div class="font-name-added slot-storable" id="font-name-added-' + font_number + '"></div><div class="font-url-added slot-storable" id="font-url-added-' + font_number + '"></div><div class="delete-font"><div class="icon icon-trash"></div></div></li>');
+				}
 
+				//Update the fontlist array (name and urls)
+				$('#custom-font-list ul li').each(function(){
+					var font_name_to_add = $(this).children('.font-name-added').text();
+					var font_url_to_add = $(this).children('.font-url-added').text();
+					fontlist_names.push(font_name_to_add);
+					fontlist_urls.push(font_url_to_add);
+				});				
+			}
+			updateCustomFontList();
+
+			function updateCustomFontAltStorables(alt_data) {
 					//Refresh the font list
 					$.each(fontlist_names, function(i) {
 
@@ -633,27 +665,17 @@
 							fontlist_names[i].lastIndexOf("',")
 						);
 
-						$('.font-storable').each(function(){
+						$('#alt_' + alt_data.index + ' .font-storable').each(function(){
 							$(this).append('<option value="' + fontlist_names[i] + '">' + fontlist_shortname + '</option>');
 						});
 
 					});
 
 					//Load the font stored in the localstorage
-					$('.font-storable').each(function(){
-						var id = $(this).attr('id');
-						if(localStorage.getItem(id)){
-							$("#" + id).val(localStorage.getItem(id));
-						}
-						//If option doesn't exist check the first
-						if(fontlist_names.includes(localStorage.getItem(id)) == false){
-							$("#" + id).val("'Open Sans', sans-serif");
-						}
+					$('#alt_' + alt_data.index + ' .font-storable').each(function(){
+						var id = $(this).attr('id').replace('alt-' + alt_data.index + '-', '');
+						$(this).val(alt_data[id]);
     				});
-
-					//Call function to send to the source
-					// function_send_font();
-
 			}
 
 			//Add Custom Fonts to the panel Selectors
@@ -1336,7 +1358,7 @@
 				/////////////////////////////////////
 				//// Functions to run before --> ////
 				//Show the slots numbers
-				if (document.getElementById("set-slot-numbers").checked == false) {
+				if (document.getElementById("set-slot-numbers").checked === false || document.getElementById("set-slot-numbers").checked === 'false') {
 					$('.slot-number').each(function(){
 						$(this).removeClass("hide");
 					});
@@ -1519,14 +1541,14 @@
 					alt_data.oneshot = (document.getElementById("alt-" + alt_data.index + "-oneshot").checked) ? true : false;
 
 					//Switch Preview ON/OFF
-					if (document.getElementById("alt-" + alt_data.index + "-preview").checked == false) {
+					if (document.getElementById("alt-" + alt_data.index + "-preview").checked === false || document.getElementById("alt-" + alt_data.index + "-preview").checked === 'false') {
 						alt_data.preview = "false";
 					} else {
 						alt_data.preview = "true";
 					}
 
 					//Switch Logo ON/OFF
-					if (document.getElementById("alt-" + alt_data.index + "-logo").checked == false) {
+					if (document.getElementById("alt-" + alt_data.index + "-logo").checked === false || document.getElementById("alt-" + alt_data.index + "-logo").checked == 'false') {
 						alt_data.logo_switch = "false";
 						$("#alt-" + alt_data.index + "-logo-size").addClass("disable");
 						$("#alt-" + alt_data.index + "-config-content > .first-edit-container > .logo-container").addClass("hide");
@@ -1537,7 +1559,7 @@
 					}
 
 					//Switch Background color ON/OFF
-					if (document.getElementById("alt-" + alt_data.index + "-background").checked == false) {
+					if (document.getElementById("alt-" + alt_data.index + "-background").checked === false || document.getElementById("alt-" + alt_data.index + "-background").checked === 'false') {
 						alt_data.background_switch = "false";
 						$("#alt-" + alt_data.index + "-style-color-appearance").addClass("disable");
 					} else {
@@ -1546,7 +1568,7 @@
 					}
 
 					//Switch Border color and Border thickness ON/OFF
-					if (document.getElementById("alt-" + alt_data.index + "-border-color").checked == false) {
+					if (document.getElementById("alt-" + alt_data.index + "-border-color").checked === false || document.getElementById("alt-" + alt_data.index + "-border-color").checked === 'false') {
 						alt_data.border_switch = "false";
 						$("#alt-" + alt_data.index + "-border-thickness-amount").addClass("disable");
 						$("#alt-" + alt_data.index + "-style-border-color-appearance").addClass("disable");
@@ -1556,33 +1578,33 @@
 						$("#alt-" + alt_data.index + "-style-border-color-appearance").removeClass("disable");
 					}
 
-					//Switch Shadows ON/OFF
-					if (document.getElementById("alt-" + alt_data.index + "-shadows").checked == false) {
-						alt_data.shadows = "false";
+					//Switch Shadow ON/OFF
+					if (document.getElementById("alt-" + alt_data.index + "-shadow").checked === false || document.getElementById("alt-" + alt_data.index + "-shadow").checked === 'false') {
+						alt_data.shadow = "false";
 						$("#alt-" + alt_data.index + "-shadow-amount").addClass("disable");
 					} else {
-						alt_data.shadows = "true";
+						alt_data.shadow = "true";
 						$("#alt-" + alt_data.index + "-shadow-amount").removeClass("disable");
 					}
 
 					//Name and Info text appearance (Uppercase and Bold)
-					if (document.getElementById("alt-" + alt_data.index + "-name-transform").checked == false) {
+					if (document.getElementById("alt-" + alt_data.index + "-name-transform").checked === false || document.getElementById("alt-" + alt_data.index + "-name-transform").checked === 'false') {
 						alt_data.name_transform = "normal";
 					} else {
 						alt_data.name_transform = "uppercase";
 					}
-					if (document.getElementById("alt-" + alt_data.index + "-name-weight").checked == false) {
+					if (document.getElementById("alt-" + alt_data.index + "-name-weight").checked === false || document.getElementById("alt-" + alt_data.index + "-name-weight").checked === 'false') {
 						alt_data.name_weight = "lighter";
 					} else {
 						alt_data.name_weight = "bold";
 					}
 
-					if (document.getElementById("alt-" + alt_data.index + "-info-transform").checked == false) {
+					if (document.getElementById("alt-" + alt_data.index + "-info-transform").checked === false || document.getElementById("alt-" + alt_data.index + "-info-transform").checked === 'false') {
 						alt_data.info_transform = "normal";
 					} else {
 						alt_data.info_transform = "uppercase";
 					}
-					if (document.getElementById("alt-" + alt_data.index + "-info-weight").checked == false) {
+					if (document.getElementById("alt-" + alt_data.index + "-info-weight").checked === false || document.getElementById("alt-" + alt_data.index + "-info-weight").checked === 'false') {
 						alt_data.info_weight = "lighter";
 					} else {
 						alt_data.info_weight = "bold";
@@ -1711,8 +1733,8 @@
 						"font" : "LT Text font.",
 						"logo" : "Show/hide the logo image.",
 						"logo-size" : "Size of the logo image.",
-						"shadows" : "Show/hide shadows.",
-						"shadow-amount" : "Shadows opacity.",
+						"shadow" : "Show/hide shadow.",
+						"shadow-amount" : "Shadow opacity.",
 						"background" : "Enable/disable fill or background colors.",
 						"border-thickness" : "Enable/disable borders.",
 						"border-color" : "Enable/disable borders.",
@@ -1828,8 +1850,8 @@
 					line_spacing: null,
 					margin_h: null,
 					margin_v: null,
-					shadows: null,
-					font: null,
+					shadow: default_shadow,
+					font: default_font,
 					logo_size: null,
 					shadow_amount: null,
 					corners: null,
@@ -1895,8 +1917,11 @@
                     var id = $(this).attr('id').replace('alt-' + alt_data.index + '-', '');
 					var value = alt_data[id];
 
-					if (value) {
-						$(this).prop('checked', value === 'true');
+					if (value === true || value === 'true') {
+						$(this).prop('checked', true);
+					}
+					else {
+						$(this).prop('checked', false);
 					}
                 });
 
@@ -1924,9 +1949,8 @@
 				registerControlPanelClicks();
 				renamableRegisterActions();
 				settingsTooltips();
-				if (setupDone) {
-					saveData();
-				}
+				updateCustomFontAltStorables(alt_data);
+				registerAtlSaveDataFunctions(alt_data);
 			}
 
 			function loadData () {
@@ -1982,7 +2006,7 @@
 					var value = localStorage.getItem(id);
 
 					if (value) {
-						$(this).prop('checked', localStorage.getItem(id) === 'true');
+						$(this).prop('checked', localStorage.getItem(id) === true || localStorage.getItem(id) === 'true');
 					}
                 });
 
@@ -1996,20 +2020,14 @@
 				});
 			}
 
-			function saveData() {
-				// If local storage is empty, call reset to reinitialize
-				if (localStorage.length === 0) {
-					okResetPopup();
-				}
-
-
+			function registerGeneralSaveDataFunctions() {
 				/*** Indirect changes ***/
-				$(':button').on('click',function(e){
+				$('#alt-main-config-content :button').on('click',function(e){
 					// Lanza evento de cambio del input superior
 					$(this).parent().find('input').change()
 				});
 
-				$('.slot-number').on('click',function(e){
+				$('#alt-main-config-content .slot-number').on('click',function(e){
 					// Lanza evento de cambio de los divs hermanos
 					$(this).siblings('.slot-storable').change();
 				});
@@ -2072,73 +2090,84 @@
 					var id =  $(this).attr('id');
 					localStorage.setItem(id, this.value);
 				});
+			}
+
+			function registerAtlSaveDataFunctions(alt_data) {
+				/*** Indirect changes ***/
+				$('#alt_' + alt_data.index + ' :button').on('click',function(e){
+					// Lanza evento de cambio del input superior
+					$(this).parent().find('input').change()
+				});
+
+				$('#alt_' + alt_data.index + ' .slot-number').on('click',function(e){
+					// Lanza evento de cambio de los divs hermanos
+					$(this).siblings('.slot-storable').change();
+				});
 
 
-				/** Save data from each ALT panel ***/
-	        	alt_data_array.forEach(alt_data => {
-					$('#alt_' + alt_data.index + ' .storable').change(function(){
-						refreshData();
-						var id = $(this).attr('id').replace('alt-' + alt_data.index + '-', '');
-						var value = $(this).val();
-						alt_data[id] = value;
-						localStorage.setItem("alt_data_array", JSON.stringify(alt_data_array));
-					});
+				$('#alt_' + alt_data.index + ' .storable').change(function(){
+					refreshData();
+					var id = $(this).attr('id').replace('alt-' + alt_data.index + '-', '');
+					var value = $(this).val();
+					alt_data[id] = value;
+					localStorage.setItem("alt_data_array", JSON.stringify(alt_data_array));
+				});
 
-					// Update while input (text or number) is changed
-					$('#alt_' + alt_data.index + ' :input[type=text], #alt_' + alt_data.index + ' :input[type=number]').on('input',function(e){
-						refreshData();
-						var id = $(this).attr('id').replace('alt-' + alt_data.index + '-', '');
-						var value = $(this).val();
-						alt_data[id] = value;
-						localStorage.setItem("alt_data_array", JSON.stringify(alt_data_array));
-					});
+				// Update while input (text or number) is changed
+				$('#alt_' + alt_data.index + ' :input[type=text], #alt_' + alt_data.index + ' :input[type=number]').on('input',function(e){
+					refreshData();
+					var id = $(this).attr('id').replace('alt-' + alt_data.index + '-', '');
+					var value = $(this).val();
+					alt_data[id] = value;
+					localStorage.setItem("alt_data_array", JSON.stringify(alt_data_array));
+				});
 
-					$('#alt_' + alt_data.index + ' .logo-storable').change(function(){
-						refreshData();
-						var id = $(this).attr('id').replace('alt-' + alt_data.index + '-', '');
-						var value = $(this).attr('src');
-						alt_data[id] = value;
-						localStorage.setItem("alt_data_array", JSON.stringify(alt_data_array));
-					});
-					
-					$('#alt_' + alt_data.index + ' .slot-storable, #alt_' + alt_data.index + ' .title-storable').change(function(){
-						refreshData();
-						var id = $(this).attr('id').replace('alt-' + alt_data.index + '-', '');
-						var value = $(this).text();
-						alt_data[id] = value;
-						localStorage.setItem("alt_data_array", JSON.stringify(alt_data_array));
-					});
+				$('#alt_' + alt_data.index + ' .logo-storable').change(function(){
+					refreshData();
+					var id = $(this).attr('id').replace('alt-' + alt_data.index + '-', '');
+					var value = $(this).attr('src');
+					alt_data[id] = value;
+					localStorage.setItem("alt_data_array", JSON.stringify(alt_data_array));
+				});
+				
+				$('#alt_' + alt_data.index + ' .slot-storable, #alt_' + alt_data.index + ' .title-storable').change(function(){
+					refreshData();
+					var id = $(this).attr('id').replace('alt-' + alt_data.index + '-', '');
+					var value = $(this).text();
+					alt_data[id] = value;
+					localStorage.setItem("alt_data_array", JSON.stringify(alt_data_array));
+				});
 
-					$('#alt_' + alt_data.index + ' .checkbox-storable').change(function(){
-						refreshData();
+				$('#alt_' + alt_data.index + ' .checkbox-storable').change(function(){
+					refreshData();
+					var id = $(this).attr('id').replace('alt-' + alt_data.index + '-', '');
+					alt_data[id] = $(this).is(':checked');
+
+					// Check for a twin chekcbox
+					if ($(this).hasClass('twin-checkbox')) {
+						const twin =$(this).parents('.grid-row').find('.twin-checkbox').not(this);
+
+						id = twin.attr('id').replace('alt-' + alt_data.index + '-', '');
+						alt_data[id] = twin.is(':checked');
+					}
+					localStorage.setItem("alt_data_array", JSON.stringify(alt_data_array));
+				});
+
+				$('#alt_' + alt_data.index + ' .radio-storable').change(function(){
+					refreshData();
+					var radio_name = $(this).attr('name');
+					$(':input[name=' + radio_name + ']').each(function(){
 						var id = $(this).attr('id').replace('alt-' + alt_data.index + '-', '');
 						alt_data[id] = $(this).is(':checked');
-
-						// Check for a twin chekcbox
-						if ($(this).hasClass('twin-checkbox')) {
-							const twin =$(this).parents('.grid-row').find('.twin-checkbox').not(this);
-							id = twin.attr('id');
-							alt_data[id] = twin.is(':checked');
-						}
-						localStorage.setItem("alt_data_array", JSON.stringify(alt_data_array));
 					});
+					localStorage.setItem("alt_data_array", JSON.stringify(alt_data_array));
+				});
 
-					$('#alt_' + alt_data.index + ' .radio-storable').change(function(){
-						refreshData();
-						var radio_name = $(this).attr('name');
-						$(':input[name=' + radio_name + ']').each(function(){
-							var id = $(this).attr('id').replace('alt-' + alt_data.index + '-', '');
-							alt_data[id] = $(this).is(':checked');
-						});
-						localStorage.setItem("alt_data_array", JSON.stringify(alt_data_array));
-					});
-
-					$('#alt_' + alt_data.index + ' .font-storable, #alt_' + alt_data.index + ' .select-settings-storable').change(function(){
-						refreshData();
-						var id = $(this).attr('id').replace('alt-' + alt_data.index + '-', '');
-						alt_data[id] = this.value;
-						localStorage.setItem("alt_data_array", JSON.stringify(alt_data_array));
-					});
+				$('#alt_' + alt_data.index + ' .font-storable, #alt_' + alt_data.index + ' .select-settings-storable').change(function(){
+					refreshData();
+					var id = $(this).attr('id').replace('alt-' + alt_data.index + '-', '');
+					alt_data[id] = this.value;
+					localStorage.setItem("alt_data_array", JSON.stringify(alt_data_array));
 				});
 			}
 
@@ -2154,10 +2183,9 @@
 
 			settingsTooltips();
 			loadData();
-			updateCustomFontList();
 			refreshData();
 			checkSwitches();
-			saveData();
+			registerGeneralSaveDataFunctions();
 			setupDone = true;
 
 			// Wait for document to be ready to do some stuff
