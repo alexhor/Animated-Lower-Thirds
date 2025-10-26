@@ -1643,6 +1643,15 @@
 					} else {
 						$("#alt-" + alt_data.index + "-custom-times").children(".icon-btn").removeClass("active");
 					}
+
+					// Convert bool to string for sending
+					for (const key in alt_data) {
+						if (alt_data[key] === true) {
+							alt_data[key] = "true";
+						} else if (alt_data[key] === false) {
+							alt_data[key] = "false";
+						}
+					}
 				}
 
 				bc.postMessage({global_animation_time, global_active_time, global_inactive_time, global_oneshot, alt_data_array});

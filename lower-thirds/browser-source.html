@@ -417,9 +417,9 @@
 				alt_display_data.logo_image_old = alt_data.logo_image;
 
 				//Show or hide if logo switch is ON.
-				if (alt_display_data.logo_switch == "true") {
+				if (alt_data.logo_switch == "true") {
 					$("#alt-" + alt_data.index + "-logo").removeClass("no-logo");
-					loadLogo("alt-" + alt_data.index + "-logo-image", alt_display_data.logo_image);
+					loadLogo("alt-" + alt_data.index + "-logo-image", alt_data.logo_image);
 				} else {
 					$("#alt-" + alt_data.index + "-logo").addClass("no-logo");
 					loadLogo("alt-" + alt_data.index + "-logo-image");
