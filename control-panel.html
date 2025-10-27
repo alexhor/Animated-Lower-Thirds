@@ -51,7 +51,7 @@
         },
         methods: {
             exportData() {
-				this.stringifiedSettings = JSON.stringify(this.settings);
+				this.stringifiedSettings = JSON.stringify(this.settings, null, 4);
                 this.exportDataPopupOpen = true;
 
                 // Wait for DOM update so textarea gets the new value
@@ -70,6 +70,25 @@
                     this.settings.custom_fonts[this.newFontName] = this.newFontUrl;
                     this.newFontName = '';
                     this.newFontUrl = '';
+                }
+            },
+            importData(event) {
+                const self = this;
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        try {
+                            const importedSettings = JSON.parse(e.target.result);
+                            self.settings = importedSettings;
+                            self.$nextTick(() => {
+                                location.reload();
+                            });
+                        } catch (error) {
+                            alert('Invalid file format.');
+                        }
+                    };
+                    reader.readAsText(file);
                 }
             },
         },
@@ -148,7 +167,7 @@
                         <div class="settings-inputs">
                             <div class="import-file-btn">
                                 <label for="importFile">Import</label>
-                                <input id="importFile" type="file"/>
+                                <input id="importFile" type="file" @change="importData"/>
                             </div>
                             <!-- <input type="text" id="dataInput"> -->
                             <div class="btn-settings" @click="exportData">Export</div>
