@@ -159,6 +159,7 @@
                     // UI settings: TODO: don't save to localStorage
                     custom_times_open: false,
                     top_panel_open: false,
+                    show_title_edit: false,
                 };
                 this.settings.alt_data_array.push(newAltData);  
             },
@@ -184,6 +185,15 @@
                 if (this.select_image_popup_image_data) {
                     this.select_image_popup_image_data.logo_image = this.select_image_popup_source;
                 }
+            },
+            openTitleEdit(alt_data, index) {
+                alt_data.show_title_edit = true;
+                this.$nextTick(() => {
+                    const inputRef = this.$refs['titleInput' + index];
+                    if (inputRef && inputRef[0]) {
+                        inputRef[0].focus();
+                    }
+                });
             },
         },
     }).mount('#alt-panel')
@@ -286,7 +296,18 @@
                 </label>
                 <div class="drag-handle">
                     <div class="alt-number-icon">{{ index + 1 }}</div>
-                    <div class="renameable title-storable">{{ alt_data.title }}</div>
+                    <div class="renameable title-storable" @dblclick="openTitleEdit(alt_data, index)">
+                        <input
+                            v-if="alt_data.show_title_edit"
+                            type="text"
+                            maxlength="40"
+                            v-model="alt_data.title"
+                            @blur="alt_data.show_title_edit = false"
+                            @keyup.enter="alt_data.show_title_edit = false"
+                            :ref="'titleInput' + index"
+                        />
+                        <span v-else>{{ alt_data.title }}</span>
+                    </div>
                 </div>
                 <label class="accordion" @click="alt_data.top_panel_open = !alt_data.top_panel_open"></label>
                 <div class="top-panel" style="margin-top: 20px;">
