@@ -19,7 +19,7 @@
 <script type="module">
     Vue.createApp({
         data() {
-            return {
+            var data = {
                 lower_thirds_masterswitch: false,
                 global_accordion_open: false,
                 global_more_settings_open: false,
@@ -27,10 +27,6 @@
                 exportDataPopupOpen: false,
                 resetPopupOpen: false,
                 stringifiedSettings: '',
-                showPreviewWindow: false,
-                hideMemorySlotNumbers: false,
-                switchesOnLeft: false,
-                showTooltipsWithStoredContent: false,
                 expandPreviewWindow: false,
                 select_image_popup_open: false,
                 select_image_popup_source: null,
@@ -38,6 +34,10 @@
                 preinstalled_font_list: ["'Open Sans', sans-serif", "'Poppins', sans-serif", "'Raleway', sans-serif", "'Anonymous Pro', monospace", "'Patua One', cursive", "'Abril Fatface', cursive", "'Lora', serif", "'Cookie', cursive", "'Oleo Script', cursive", "'Kalam', cursive", "'Fredoka One', cursive"],
 
                 settings: {
+                    showPreviewWindow: false,
+                    hideMemorySlotNumbers: false,
+                    switchesOnLeft: false,
+                    showTooltipsWithStoredContent: false,
                     global_animation_time: null,
                     global_active_time: null,
                     global_lock_active: false,
@@ -46,12 +46,48 @@
                     alt_data_array: [],
                     custom_fonts: {},
                 },
+            };
+
+            // Load settings from localStorage
+            var saved_settings = localStorage.getItem('lowerThirdsSettings');
+            if (saved_settings) {
+                try {
+                    var parsed_settings = JSON.parse(saved_settings);
+                    // Add UI settings to each alt_data
+                    parsed_settings.alt_data_array.forEach(function(alt_data) {
+                        alt_data.custom_times_open = false;
+                        alt_data.top_panel_open = false;
+                        alt_data.show_title_edit = false;
+                    });
+                    data.settings = parsed_settings;
+                } catch (error) {
+                    console.error('Error parsing saved settings:', error);
+                }
             }
+
+            return data;
         },
         computed: {
             allFontKeys() {
                 return this.preinstalled_font_list.concat(Object.keys(this.settings.custom_fonts));
-            }
+            },
+        },
+        watch: {
+            settings: {
+                handler(new_settings, old_settings) {
+                    var settings_copy = JSON.parse(JSON.stringify(new_settings));
+                    // Cleanup UI settings before saving
+                    settings_copy.alt_data_array.forEach(function(alt_data) {
+                        delete alt_data.custom_times_open;
+                        delete alt_data.top_panel_open;
+                        delete alt_data.show_title_edit;
+                    });
+                    localStorage.setItem('lowerThirdsSettings', JSON.stringify(settings_copy));
+
+                    console.log(settings_copy);
+                },
+                deep: true,
+            },
         },
         methods: {
             exportData() {
@@ -156,7 +192,7 @@
                         { id: 9 },
                         { id: 10 },
                     ],
-                    // UI settings: TODO: don't save to localStorage
+                    // UI settings: don't save to localStorage
                     custom_times_open: false,
                     top_panel_open: false,
                     show_title_edit: false,
@@ -239,10 +275,10 @@
                     <div class="default-options">
                         <div class="settings-title"></div>
                         <div class="settings-inputs">
-                            <label><input type="checkbox" v-model="showPreviewWindow">Enable preview window</label>
-                            <label><input type="checkbox" v-model="hideMemorySlotNumbers">Hide numbers of the memory slots</label>
-                            <label><input type="checkbox" v-model="switchesOnLeft">Switches on the left</label>
-                            <label><input type="checkbox" v-model="showTooltipsWithStoredContent">Show tooltips with the stored content</label>
+                            <label><input type="checkbox" v-model="settings.showPreviewWindow">Enable preview window</label>
+                            <label><input type="checkbox" v-model="settings.hideMemorySlotNumbers">Hide numbers of the memory slots</label>
+                            <label><input type="checkbox" v-model="settings.switchesOnLeft">Switches on the left</label>
+                            <label><input type="checkbox" v-model="settings.showTooltipsWithStoredContent">Show tooltips with the stored content</label>
                         </div>
                     </div>
                 </div>
