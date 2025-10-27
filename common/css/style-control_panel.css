@@ -290,9 +290,7 @@ body.browser-source.lower-thirds{
   width: 17px;
   height: 17px;
   border-radius: 3px;
-}
-.panel-bottom > ul > li + li {
-  margin: 0 0 0 4px;
+  margin: 0 2px 4px 2px;
 }
 .panel-bottom > ul > li.stored {
   background: #666;
@@ -1109,6 +1107,10 @@ i.alt-icon {
 }
 .delete-font div:hover {
   background-color: #ffffff;
+}
+.panel-bottom > ul.slots-wrapper {
+  width: 210px;
+  display: block;
 }
 .slot-number {
   visibility: visible!important;
