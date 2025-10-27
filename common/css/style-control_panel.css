@@ -1116,7 +1116,7 @@ i.alt-icon {
 }
 
 #fonts-options {
-  display: flex;
+  display: block;
 }
 
 #custom-font-list {

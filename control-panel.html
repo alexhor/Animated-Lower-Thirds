@@ -32,11 +32,21 @@
                 switchesOnLeft: false,
                 showTooltipsWithStoredContent: false,
                 expandPreviewWindow: false,
+                preinstalled_font_list: ["'Open Sans', sans-serif", "'Poppins', sans-serif", "'Raleway', sans-serif", "'Anonymous Pro', monospace", "'Patua One', cursive", "'Abril Fatface', cursive", "'Lora', serif", "'Cookie', cursive", "'Oleo Script', cursive", "'Kalam', cursive", "'Fredoka One', cursive"],
 
                 settings: {
-                    hello: "world",
-                    foo: "bar",
+                    global_animation_time: null,
+                    global_active_time: null,
+                    global_inactive_time: null,
+                    global_oneshot: false,
+                    alt_data_array: [],
+                    custom_fonts: {},
                 },
+            }
+        },
+        computed: {
+            customFontKeys() {
+                return this.preinstalled_font_list.concat(Object.keys(this.settings.custom_fonts));
             }
         },
         methods: {
@@ -54,7 +64,14 @@
             resetData() {
                 localStorage.clear();
                 location.reload();
-            }
+            },
+            addCustomFont() {
+                if (this.newFontName && this.newFontUrl) {
+                    this.settings.custom_fonts[this.newFontName] = this.newFontUrl;
+                    this.newFontName = '';
+                    this.newFontUrl = '';
+                }
+            },
         },
     }).mount('#alt-panel')
 </script>
@@ -110,15 +127,17 @@
                 <div id="tab-customs" class="tabcontent" v-show="global_tab_open === 'customs'">
                     <div id="fonts-options">
                         <div class="settings-title">Custom Font</div>
-                        <div class="settings-inputs">
-                            <input id="new-font-name" placeholder="Font Family" tabindex="51">
-                            <input id="new-font-url" placeholder="@import url" tabindex="52">
-                            <div id="add-new-font" class="add"><div class="icon icon-plus-square"></div></div>
-                        </div>
-                    </div>
-                    <div id="custom-font-list">
                         <ul>
-                            <!--custom fonts-->
+                            <li class="settings-inputs">
+                                <input v-model="newFontName" placeholder="Font Family">
+                                <input v-model="newFontUrl" placeholder="@import url">
+                                <div class="add" id="add-new-font" @click="addCustomFont"><div class="icon icon-plus-square"></div></div>
+                            </li>
+                            <li class="settings-inputs" v-for="(font_url, font_name) in settings.custom_fonts">
+                                <input :value="font_name" placeholder="Font Family" readonly>
+                                <input :value="font_url" placeholder="@import url" readonly>
+                                <div class="delete-font" @click="delete settings.custom_fonts[font_name]"><div class="icon icon-trash"></div></div>
+                            </li>
                         </ul>
                     </div>
                 </div>
