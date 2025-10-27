@@ -32,6 +32,9 @@
                 switchesOnLeft: false,
                 showTooltipsWithStoredContent: false,
                 expandPreviewWindow: false,
+                select_image_popup_open: false,
+                select_image_popup_source: null,
+                select_image_popup_image_data: null,
                 preinstalled_font_list: ["'Open Sans', sans-serif", "'Poppins', sans-serif", "'Raleway', sans-serif", "'Anonymous Pro', monospace", "'Patua One', cursive", "'Abril Fatface', cursive", "'Lora', serif", "'Cookie', cursive", "'Oleo Script', cursive", "'Kalam', cursive", "'Fredoka One', cursive"],
 
                 settings: {
@@ -46,7 +49,7 @@
             }
         },
         computed: {
-            customFontKeys() {
+            allFontKeys() {
                 return this.preinstalled_font_list.concat(Object.keys(this.settings.custom_fonts));
             }
         },
@@ -92,6 +95,96 @@
                     reader.readAsText(file);
                 }
             },
+            addNewLowerThird() {
+                const newAltData = {
+                    title: 'Lower Third ' + (this.settings.alt_data_array.length + 1),
+                    active_time: null,
+                    active_time_monitor: 0,
+                    align: 'left',
+                    animation_time: null,
+                    autoload: false,
+                    autotrigger: false,
+                    background_switch: true,
+                    border_switch: false,
+                    border_thickness_amount: 4,
+                    corners: 0,
+                    font: "'Open Sans', sans-serif",
+                    inactive_time: null,
+                    inactive_time_monitor: 0,
+                    info: null,
+                    info_color: null,
+                    info_size: null,
+                    info_transform: false,
+                    info_weight: false,
+                    inverse_ratio: 9,
+                    jumpnext: false,
+                    line_spacing: 0,
+                    lock_active: false,
+                    logo_image: "logos/logo_1.png",
+                    logo_default: "logos/logo_1.png",
+                    logo_size: 0,
+                    logo_switch: true,
+                    margin_h: 4,
+                    margin_v: 4,
+                    name: null,
+                    name_color: null,
+                    name_size: null,
+                    name_transform: true,
+                    name_weight: true,
+                    oneshot: false,
+                    preview: false,
+                    shadow: false,
+                    shadow_amount: 5,
+                    size: 24,
+                    style: 1,
+                    style_color_1: null,
+                    style_color_2: null,
+                    style_color_3: null,
+                    style_color_4: null,
+                    switch: false,
+                    turnoff: false,
+                    waiting_time: null,
+                    slots: [
+                        { id: 1 },
+                        { id: 2 },
+                        { id: 3 },
+                        { id: 4 },
+                        { id: 5 },
+                        { id: 6 },
+                        { id: 7 },
+                        { id: 8 },
+                        { id: 9 },
+                        { id: 10 },
+                    ],
+                    // UI settings: TODO: don't save to localStorage
+                    custom_times_open: false,
+                    top_panel_open: false,
+                };
+                this.settings.alt_data_array.push(newAltData);  
+            },
+            openLogoPopup(alt_data) {
+                console.log(alt_data);
+                this.select_image_popup_open = true;
+                this.select_image_popup_source = alt_data.logo_image;
+                this.select_image_popup_image_data = alt_data;
+            },
+            onLogoFileChange(event) {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        this.select_image_popup_source = e.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            },
+            logoPopupOk() {
+                this.select_image_popup_open = false;
+                // Update the logo_image of the alt_data with the selected image
+                if (this.select_image_popup_image_data) {
+                    this.select_image_popup_image_data.logo_image = this.select_image_popup_source;
+                }
+            },
         },
     }).mount('#alt-panel')
 </script>
@@ -112,12 +205,12 @@
                 <div class="settings-title">Global Times</div>
                 <div class="settings-inputs">
                     <input class="storable" v-model="settings.global_animation_time" type="number" placeholder="in-out">
-                    <input class="storable" v-model="settings.global_active_time" type="number" placeholder="active">
+                    <input class="storable" v-model="settings.global_active_time" type="number" placeholder="active" :class="{disabled: settings.global_lock_active}">
                     <label class="config-btn lock-input">
                         <input class="checkbox-storable" type="checkbox" v-model="settings.global_lock_active">
                         <div class="icon-btn icon icon-lock"></div>
                     </label>
-                    <input class="storable" v-model="settings.global_inactive_time" type="number" placeholder="inactive">
+                    <input class="storable" v-model="settings.global_inactive_time" type="number" placeholder="inactive" :class="{disabled: settings.global_oneshot}">
                     <label class="config-btn lock-input">
                         <input class="checkbox-storable" type="checkbox" v-model="settings.global_oneshot">
                         <div class="icon-btn icon icon-oneshot"></div>
@@ -181,23 +274,260 @@
     </div>
 
     <div id="sortable">
-        <!-- Lower Thirds configurations added dynamically here -->
+        <div v-for="(alt_data, index) in settings.alt_data_array" class="sortees" :id="'alt_' + index">
+            <div class="alt-config-content">
+                <label class="switch">
+                    <input type="checkbox" v-model="alt_data.switch">
+                    <span class="slider round"></span>
+                </label>
+                <label class="config-btn preview-btn">
+                    <input class="checkbox-storable" type="checkbox" v-model="alt_data.preview">
+                    <div class="icon-btn icon icon-search"></div>
+                </label>
+                <div class="drag-handle">
+                    <div class="alt-number-icon">{{ index }}</div>
+                    <div class="renameable title-storable">{{ alt_data.title }}</div>
+                </div>
+                <label class="accordion" @click="alt_data.top_panel_open = !alt_data.top_panel_open"></label>
+                <div class="top-panel" style="margin-top: 20px;">
+                    <div v-show="alt_data.top_panel_open" class="grid-container">
+                        <div class="grid-row">
+                            <div>
+                                <div class="align-toggle">
+                                    <input class="radio-storable" :id="'alt-' + index + '-align-left'" type="radio" value="left" v-model="alt_data.align" />
+                                    <label :for="'alt-' + index + '-align-left'" onclick=""><div class="icon icon-aling-left"></div></label>
+                                    <input class="radio-storable" :id="'alt-' + index + '-align-center'" type="radio" value="center" v-model="alt_data.align" />
+                                    <label :for="'alt-' + index + '-align-center'" onclick=""><div class="icon icon-aling-center"></div></label>
+                                    <input class="radio-storable" :id="'alt-' + index + '-align-right'" type="radio" value="right" v-model="alt_data.align" />
+                                    <label :for="'alt-' + index + '-align-right'" onclick=""><div class="icon icon-aling-right"></div></label>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="input-icon icon icon-paint-brush"></div>
+                                <div class="number-input">
+                                    <input v-model="alt_data.style" class="storable" min="1" max="3" value="1" type="number" placeholder="1" readonly>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown()" class="down"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp()" class="up"></button>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="input-icon icon icon-size"></div>
+                                <div class="number-input">
+                                    <input v-model="alt_data.size" class="storable" min="10" max="50" type="number" placeholder="24">
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown()" class="down"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp()" class="up"></button>
+                                </div>
+                            </div>							
+                            <div class="margin-config group">
+                                <div class="input-icon icon icon-position"></div>
+                                <div class="number-input">
+                                    <input v-model="alt_data.margin_h" class="storable" min="0" max="100" type="number" placeholder="4">
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown()" class="down"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp()" class="up"></button>
+                                </div>
+                                <div class="number-input input-no-icon">
+                                    <input v-model="alt_data.margin_v" class="storable" min="0" max="55" type="number" placeholder="4">
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown()" class="down"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp()" class="up"></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid-row">
+                            <div>
+                                <div class="input-icon icon icon-text-height"></div>
+                                    <div class="number-input">
+                                    <input v-model="alt_data.inverse_ratio" class="storable" min="0" max="10" type="number" placeholder="9">
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown()" class="down"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp()" class="up"></button>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="input-icon icon icon-line-spacing"></div>
+                                    <div class="number-input">
+                                    <input v-model="alt_data.line_spacing" class="storable" min="-5" max="5" type="number" placeholder="0">
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown()" class="down"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp()" class="up"></button>
+                                </div>
+                            </div>									
+                            <div class="font-config group">
+                                <div class="input-icon icon icon-font"></div>
+                                <select class="font" v-model="alt_data.font" :style="{ fontFamily: alt_data.font }">
+                                    <option v-for="font in allFontKeys" :value="font">{{ font }}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grid-row">
+                            <div>
+                                <label class="config-btn">
+                                    <input v-model="alt_data.logo_switch" class="checkbox-storable" type="checkbox">
+                                    <div class="icon-btn icon icon-image"></div>
+                                </label>									
+                                <div class="number-input">
+                                    <input v-model="alt_data.logo_size" class="storable" min="-10" max="10" type="number" placeholder="0" :class="{disabled: !alt_data.logo_switch}" :disabled="!alt_data.logo_switch">
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown()" class="down"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp()" class="up"></button>
+                                </div>
+                            </div>										
+                            <div>
+                                <label class="config-btn">
+                                    <input class="checkbox-storable" type="checkbox" v-model="alt_data.shadow">
+                                    <div class="icon-btn icon icon-shadow"></div>
+                                </label>
+                                <div class="number-input">
+                                    <input v-model="alt_data.shadow_amount" class="storable" min="1" max="10" type="number" placeholder="5" :class="{disabled: !alt_data.shadow}" :disabled="!alt_data.shadow">
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown()" class="down"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp()" class="up"></button>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="config-btn">
+                                    <input v-model="alt_data.background_switch" class="checkbox-storable" type="checkbox">
+                                    <div class="icon-btn icon icon-fill-drip"></div>
+                                </label>
+                                <div class="fill-color-appearance" :class="{disabled: !alt_data.background_switch}" :disabled="!alt_data.background_switch">
+                                    <div class="tool-tittle">Clr 1</div>
+                                    <input class="storable" v-model="alt_data.style_color_1" data-jscolor="{width:100, padding:5, borderRadius:3, borderWidth:0, controlBorderWidth:0, backgroundColor:'#1f1e1f', position:'right', shadow:true, previewSize:60}">
+                                    <div class="tool-tittle">Clr 2</div>
+                                    <input class="storable" v-model="alt_data.style_color_2" data-jscolor="{width:100, padding:5, borderRadius:3, borderWidth:0, controlBorderWidth:0, backgroundColor:'#1f1e1f', position:'right', shadow:true, previewSize:60}">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid-row">
+                            <div>
+                                <div class="input-icon icon icon-corner"></div>
+                                <div class="number-input">
+                                    <input v-model="alt_data.corners" class="storable" min="0" max="10" type="number" placeholder="0">
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown()" class="down"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp()" class="up"></button>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="config-btn">
+                                    <input class="checkbox-storable twin-checkbox" type="checkbox" v-model="alt_data.border_switch">
+                                    <div class="icon-btn icon icon-thickness"></div>
+                                </label>
+                                <div class="number-input">
+                                    <input v-model="alt_data.border_thickness_amount" class="storable" min="1" max="10" type="number" placeholder="4" :class="{disabled: !alt_data.border_switch}" :disabled="!alt_data.border_switch">
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown()" class="down"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp()" class="up"></button>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="config-btn">
+                                    <input class="checkbox-storable" type="checkbox" v-model="alt_data.border_switch">
+                                    <div class="icon-btn icon icon-pen"></div>
+                                </label>
+                                <div class="border-color-appearance" :class="{disabled: !alt_data.border_switch}" :disabled="!alt_data.border_switch">
+                                    <div class="tool-tittle">Clr 3</div>
+                                    <input class="storable" v-model="alt_data.style_color_3" data-jscolor="{width:100, padding:5, borderRadius:3, borderWidth:0, controlBorderWidth:0, backgroundColor:'#1f1e1f', position:'right', shadow:true, previewSize:60}">
+                                    <div class="tool-tittle">Clr 4</div>
+                                    <input class="storable" v-model="alt_data.style_color_4" data-jscolor="{width:100, padding:5, borderRadius:3, borderWidth:0, controlBorderWidth:0, backgroundColor:'#1f1e1f', position:'right', shadow:true, previewSize:60}">
+                                </div>
+                            </div>
+                        </div>
+                    </div>					
+                </div>
+                <div class="first-edit-container">
+                    <div class="logo-container" @click="openLogoPopup(alt_data)" v-show="alt_data.logo_switch">
+                        <img class="logo-preview logo-storable alt-logo-preview" :src="alt_data.logo_image" >
+                    </div>
+                    <div class="textfields-container">
+                        <input class="name" type="text" placeholder="Name" v-model="alt_data.name">
+                        <div class="name-appearance">
+                            <label class="config-btn small">
+                                <input type="checkbox" class="name-transform" v-model="alt_data.name_transform">
+                                <div class="icon-btn icon small icon-uppercase"></div>
+                            </label>
+                            <label class="config-btn small">
+                                <input type="checkbox" class="name-weight" v-model="alt_data.name_weight">
+                                <div class="icon-btn icon small icon-bold"></div>
+                            </label>
+                            <input class="name-color" data-jscolor="{width:100, padding:5, borderRadius:3, borderWidth:0, controlBorderWidth:0, backgroundColor:'#1f1e1f', position:'right', shadow:true, previewSize:60}" v-model="alt_data.name_color">
+                        </div>
+                        <input type="text" class="info" placeholder="Info" v-model="alt_data.info">
+                        <div class="info-appearance">
+                            <label class="config-btn small">
+                                <input type="checkbox" class="info-transform" v-model="alt_data.info_transform">
+                                <div class="icon-btn icon small icon-uppercase"></div>
+                            </label>
+                            <label class="config-btn small">
+                                <input type="checkbox" class="info-weight" v-model="alt_data.info_weight">
+                                <div class="icon-btn icon small icon-bold"></div>
+                            </label>
+                            <input class="info-color" data-jscolor="{width:100, padding:5, borderRadius:3, borderWidth:0, controlBorderWidth:0, backgroundColor:'#1f1e1f', position:'right', shadow:true, previewSize:60}" v-model="alt_data.info_color">
+                        </div>	
+                        <div style="clear: both"></div>
+                    </div>
+                </div>
+                <div class="panel-bottom">
+                    <div @click="alt_data.name = null; alt_data.info = null" class="clean"><div class="icon icon-cross"></div></div>
+                    <ul :id="'alt-' + index + '-memory-slots'">
+                        <li v-for="slot in alt_data.slots" :id="'alt-' + index + '-slot-' + slot.id">
+                            <div class="slot-number">{{slot.id}}</div>
+                            <div class="slot-storable stored-name" :id="'alt-' + index + '-name-' + slot.id"></div>
+                            <div class="slot-storable stored-info" :id="'alt-' + index + '-info-' + slot.id"></div>
+                            <div class="slot-storable stored-logo" :id="'alt-' + index + '-logo-' + slot.id"></div>
+                        </li>
+                    </ul>
+                    <div class="time-bar">
+                        <div>{{ alt_data.active_time_monitor }}</div>
+                        <div>{{ alt_data.inactive_time_monitor }}</div>
+                    </div>
+                    <label class="config-btn">
+                        <input class="checkbox-storable" type="checkbox" v-model="alt_data.autotrigger">
+                        <div class="icon-btn icon icon-autotrigger"></div>
+                    </label>
+                    <label class="config-btn">
+                        <input class="checkbox-storable" type="checkbox" v-model="alt_data.autoload">
+                        <div class="icon-btn icon icon-sync"></div>
+                    </label>
+                    <label class="custom-times" @click="alt_data.custom_times_open = !alt_data.custom_times_open" :class="{active: alt_data.custom_times_open}">
+                        <div class="icon-btn icon icon-clock"></div>
+                    </label>
+                    <div v-show="alt_data.custom_times_open">
+                        <div class="alt-time-options">
+                            <div class="settings-title">Times</div>
+                            <div class="settings-inputs">
+                                <input class="storable" v-model="alt_data.animation_time" type="number" placeholder="in-out">
+                                <input class="storable" v-model="alt_data.active_time" type="number" placeholder="active" :class="{disabled: alt_data.lock_active || settings.global_lock_active}">
+                                <label class="config-btn lock-input">
+                                    <input class="checkbox-storable" type="checkbox" v-model="alt_data.lock_active">
+                                    <div class="icon-btn icon icon-lock"></div>
+                                </label>
+                                <input class="storable" v-model="alt_data.inactive_time" type="number" placeholder="inactive" :class="{disabled: alt_data.oneshot || settings.global_oneshot}">
+                                <label class="config-btn lock-input">
+                                    <input class="checkbox-storable" type="checkbox" v-model="alt_data.oneshot">
+                                    <div class="icon-btn icon icon-oneshot"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <div id="select-image" class="center hide" >
-        <div class="select-image-bg" onclick="cancelLogoPopup()"></div>
+    <div>
+        <div @click="addNewLowerThird">
+            <div class="icon icon-plus-square"></div>
+            <div>Add Lower Third</div>
+        </div>
+    </div>
+
+    <div id="select-image" class="center" v-show="select_image_popup_open">
+        <div class="select-image-bg" @click="select_image_popup_open = false"></div>
         <div class="form-input">
             <div class="file-btns">
                 <label for="logo-file">Choose image</label>
-                <input type="file" id="logo-file" accept="image/*" onchange="showPreview(this);">
-                <div class="btn-remove" onclick="removeLogoPopup()"><div class="icon-btn icon icon-trash"></div></div>
+                <input id="logo-file" type="file" accept="image/*" @change="onLogoFileChange"/>
+                <div class="btn-remove" @click="select_image_popup_source = null"><div class="icon-btn icon icon-trash"></div></div>
             </div>
-            <div id="file-preview" class="no-image">
-                <img id="logo-file-preview">
+            <div id="file-preview" :class="{ 'no-image': !select_image_popup_source }">
+                <img style="display: block;" :src="select_image_popup_source" v-show="select_image_popup_source">
             </div>
             <div class="file-btns">
-                <div class="btn-ok" onclick="okLogoPopup()">Ok</div>
-                <div class="btn-cancel" onclick="cancelLogoPopup()">Cancel</div>
+                <div class="btn-ok" @click="logoPopupOk">Ok</div>
+                <div class="btn-cancel" @click="select_image_popup_open = false">Cancel</div>
             </div>
         </div>
     </div>
