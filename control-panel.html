@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--Animated Lower Thirds v1.6-->
+    <!--Author: NoeAL-->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <title>Lower Thirds Control Panel</title>
+    <link rel="stylesheet" href="common/css/style-control_panel.css">
+    <link rel="stylesheet" href="common/css/cp-icons.css">
+    <link rel="stylesheet" href="common/css/themes/dark/theme.css">
+    <script src="common/js/jquery.js"></script>
+    <script src="common/js/jscolor.js"></script>
+    <script src="common/js/jquery-ui.js"></script>
+    <script src="common/js/vue.js"></script>
+</head>
+<body class="lower-thirds-panel panel">
+<script type="module">
+    Vue.createApp({
+        data() {
+            return {
+                lower_thirds_masterswitch: false,
+                global_accordion_open: false,
+                global_more_settings_open: false,
+                global_tab_open: 'appearance',
+                exportDataPopupOpen: false,
+                resetPopupOpen: false,
+                stringifiedSettings: '',
+
+                settings: {
+                    hello: "world",
+                    foo: "bar",
+                },
+            }
+        },
+        methods: {
+            exportData() {
+				this.stringifiedSettings = JSON.stringify(this.settings);
+                this.exportDataPopupOpen = true;
+
+                // Wait for DOM update so textarea gets the new value
+                this.$nextTick(() => {
+                    // Now the textarea should have the updated value
+                    this.$refs.exportDataCopyText.select();
+                    document.execCommand("copy");
+                });
+            },
+        },
+    }).mount('#alt-panel')
+</script>
+
+<div id="alt-panel" class="static-panel-top" style="margin-bottom: 0px">
+    <div id="alt-main-config-content"> <!--// Main Settings//-->
+        <label class="switch">
+        <input class="checkbox-storable" type="checkbox" v-model="lower_thirds_masterswitch"> <!--"checked" to active switch-->
+        <span class="slider round"></span>
+        </label>
+        <div class="main-title">
+            <div class="main-icon icon icon-settings"></div>
+            <div>Main settings</div>					
+        </div>
+        <label class="accordion" @click="global_accordion_open = !global_accordion_open"></label>
+        <div v-show="global_accordion_open" style="margin-top: 20px;">
+            <div id="time-options">
+                <div class="settings-title">Global Times</div>
+                <div class="settings-inputs">
+                    <input class="storable" id="global-animation-time" type="number" placeholder="in-out" tabindex="1">
+                    <input class="storable" id="global-active-time" type="number" placeholder="active"  tabindex="2">
+                    <label class="config-btn lock-input">
+                        <input class="checkbox-storable" type="checkbox" id="global-lock-active">
+                        <div class="icon-btn icon icon-lock"></div>
+                    </label>
+                    <input class="storable" id="global-inactive-time" type="number" placeholder="inactive" tabindex="3">
+                    <label class="config-btn lock-input">
+                        <input class="checkbox-storable" type="checkbox" id="global-oneshot">
+                        <div class="icon-btn icon icon-oneshot"></div>
+                    </label>
+                </div>
+            </div>
+            <label class="more" @click="global_more_settings_open = !global_more_settings_open"><div class="icon icon-angle-down"></div></label>
+            <div id="more-settings" v-show="global_more_settings_open">
+                <div class="tab">
+                    <button class="tablinks" :class="{active: global_tab_open === 'appearance'}" @click="global_tab_open = 'appearance'">Appearance</button>
+                    <button class="tablinks" :class="{active: global_tab_open === 'customs'}" @click="global_tab_open = 'customs'">Customs</button>
+                    <button class="tablinks" :class="{active: global_tab_open === 'system'}" @click="global_tab_open = 'system'">System</button>
+                </div>
+                <!-- Tab content -->
+                <div id="tab-appearance" class="tabcontent" v-show="global_tab_open === 'appearance'">
+                    <div class="default-options">
+                        <div class="settings-title"></div>
+                        <div class="settings-inputs">
+                            <label><input class="checkbox-storable" type="checkbox" id="set-preview">Enable preview window</label>
+                            <label><input class="checkbox-storable" type="checkbox" id="set-slot-numbers">Hide numbers of the memory slots</label>
+                            <label><input class="checkbox-storable" type="checkbox" id="set-switch-position">Switches on the left</label>
+                            <label><input class="checkbox-storable" type="checkbox" id="set-tooltips">Show tooltips with the stored content</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-customs" class="tabcontent" v-show="global_tab_open === 'customs'">
+                    <div id="fonts-options">
+                        <div class="settings-title">Custom Font</div>
+                        <div class="settings-inputs">
+                            <input id="new-font-name" placeholder="Font Family" tabindex="51">
+                            <input id="new-font-url" placeholder="@import url" tabindex="52">
+                            <div id="add-new-font" class="add"><div class="icon icon-plus-square"></div></div>
+                        </div>
+                    </div>
+                    <div id="custom-font-list">
+                        <ul>
+                            <!--custom fonts-->
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="tab-system" class="tabcontent" v-show="global_tab_open === 'system'">
+                    <div class="bottom-options">
+                        <div class="settings-title">Backup Data</div>
+                        <div class="settings-inputs">
+                            <div class="import-file-btn">
+                                <label for="importFile">Import</label>
+                                <input id="importFile" type="file"/>
+                            </div>
+                            <!-- <input type="text" id="dataInput"> -->
+                            <div class="btn-settings" @click="exportData">Export</div>
+                            <div class="btn-settings" @click="resetPopupOpen = true">Reset</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="sortable">
+        <!-- Lower Thirds configurations added dynamically here -->
+    </div>
+
+    <div id="select-image" class="center hide" >
+        <div class="select-image-bg" onclick="cancelLogoPopup()"></div>
+        <div class="form-input">
+            <div class="file-btns">
+                <label for="logo-file">Choose image</label>
+                <input type="file" id="logo-file" accept="image/*" onchange="showPreview(this);">
+                <div class="btn-remove" onclick="removeLogoPopup()"><div class="icon-btn icon icon-trash"></div></div>
+            </div>
+            <div id="file-preview" class="no-image">
+                <img id="logo-file-preview">
+            </div>
+            <div class="file-btns">
+                <div class="btn-ok" onclick="okLogoPopup()">Ok</div>
+                <div class="btn-cancel" onclick="cancelLogoPopup()">Cancel</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="export-data" class="center" v-show="exportDataPopupOpen">
+        <div class="export-data-bg" @click="exportDataPopupOpen = false"></div>
+        <div class="form-input">
+            <div>
+                <h1>Copied to clipboard</h1>
+                <p>The exported data has been copied to the clipboard. Please paste it into a text editor (e.g. Notepad) and save it as a TXT file.</p>
+                <p>If you prefer, you can copy it manually:</p>
+                <textarea ref="exportDataCopyText" rows="4" cols="30" onclick="this.focus();this.select()" :value="stringifiedSettings"></textarea>
+            </div>
+            <div class="export-btns">
+                <div class="btn-ok-export" @click="exportDataPopupOpen = false">Ok</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="reset-all" class="center hide" >
+        <div class="reset-all-bg" onclick="cancelResetPopup()"></div>
+        <div class="form-input">
+            <div>
+                <h1>Reset all settings</h1>
+                <p>You are going to reset all configuration and memory slots. Are you sure?</p>
+            </div>
+            <div class="reset-btns">
+                <div class="btn-ok-reset" onclick="okResetPopup()">Ok</div>
+                <div class="btn-cancel" onclick="cancelResetPopup()">Cancel</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="alt-preview" class="active">
+        <label><div class="icon icon-search"></div></label>
+        <div id="toggle-preview" class="active"><div class="icon icon-chevron-down"></div></div>
+        <div class="embed-container">
+            <!--<iframe id="myiframe" src="./browser-source.html?mode=preview" frameborder="0" allowfullscreen></iframe>// TODO: reenable preview when browser source is reworked-->
+        </div>
+    </div>
+</div>
+</body>
+</html>
