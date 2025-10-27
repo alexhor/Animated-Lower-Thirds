@@ -46,6 +46,10 @@
                     document.execCommand("copy");
                 });
             },
+            resetData() {
+                localStorage.clear();
+                location.reload();
+            }
         },
     }).mount('#alt-panel')
 </script>
@@ -169,16 +173,16 @@
         </div>
     </div>
 
-    <div id="reset-all" class="center hide" >
-        <div class="reset-all-bg" onclick="cancelResetPopup()"></div>
+    <div id="reset-all" class="center" v-show="resetPopupOpen">
+        <div class="reset-all-bg" @click="resetPopupOpen = false"></div>
         <div class="form-input">
             <div>
                 <h1>Reset all settings</h1>
                 <p>You are going to reset all configuration and memory slots. Are you sure?</p>
             </div>
             <div class="reset-btns">
-                <div class="btn-ok-reset" onclick="okResetPopup()">Ok</div>
-                <div class="btn-cancel" onclick="cancelResetPopup()">Cancel</div>
+                <div class="btn-ok-reset" @click="resetData();resetPopupOpen = false">Ok</div>
+                <div class="btn-cancel" @click="resetPopupOpen = false">Cancel</div>
             </div>
         </div>
     </div>
