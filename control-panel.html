@@ -37,6 +37,7 @@
                 settings: {
                     global_animation_time: null,
                     global_active_time: null,
+                    global_lock_active: false,
                     global_inactive_time: null,
                     global_oneshot: false,
                     alt_data_array: [],
@@ -110,15 +111,15 @@
             <div id="time-options">
                 <div class="settings-title">Global Times</div>
                 <div class="settings-inputs">
-                    <input class="storable" id="global-animation-time" type="number" placeholder="in-out" tabindex="1">
-                    <input class="storable" id="global-active-time" type="number" placeholder="active"  tabindex="2">
+                    <input class="storable" v-model="settings.global_animation_time" type="number" placeholder="in-out">
+                    <input class="storable" v-model="settings.global_active_time" type="number" placeholder="active">
                     <label class="config-btn lock-input">
-                        <input class="checkbox-storable" type="checkbox" id="global-lock-active">
+                        <input class="checkbox-storable" type="checkbox" v-model="settings.global_lock_active">
                         <div class="icon-btn icon icon-lock"></div>
                     </label>
-                    <input class="storable" id="global-inactive-time" type="number" placeholder="inactive" tabindex="3">
+                    <input class="storable" v-model="settings.global_inactive_time" type="number" placeholder="inactive">
                     <label class="config-btn lock-input">
-                        <input class="checkbox-storable" type="checkbox" id="global-oneshot">
+                        <input class="checkbox-storable" type="checkbox" v-model="settings.global_oneshot">
                         <div class="icon-btn icon icon-oneshot"></div>
                     </label>
                 </div>
