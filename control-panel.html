@@ -27,6 +27,11 @@
                 exportDataPopupOpen: false,
                 resetPopupOpen: false,
                 stringifiedSettings: '',
+                showPreviewWindow: false,
+                hideMemorySlotNumbers: false,
+                switchesOnLeft: false,
+                showTooltipsWithStoredContent: false,
+                expandPreviewWindow: false,
 
                 settings: {
                     hello: "world",
@@ -94,10 +99,10 @@
                     <div class="default-options">
                         <div class="settings-title"></div>
                         <div class="settings-inputs">
-                            <label><input class="checkbox-storable" type="checkbox" id="set-preview">Enable preview window</label>
-                            <label><input class="checkbox-storable" type="checkbox" id="set-slot-numbers">Hide numbers of the memory slots</label>
-                            <label><input class="checkbox-storable" type="checkbox" id="set-switch-position">Switches on the left</label>
-                            <label><input class="checkbox-storable" type="checkbox" id="set-tooltips">Show tooltips with the stored content</label>
+                            <label><input type="checkbox" v-model="showPreviewWindow">Enable preview window</label>
+                            <label><input type="checkbox" v-model="hideMemorySlotNumbers">Hide numbers of the memory slots</label>
+                            <label><input type="checkbox" v-model="switchesOnLeft">Switches on the left</label>
+                            <label><input type="checkbox" v-model="showTooltipsWithStoredContent">Show tooltips with the stored content</label>
                         </div>
                     </div>
                 </div>
@@ -187,10 +192,10 @@
         </div>
     </div>
 
-    <div id="alt-preview" class="active">
+    <div id="alt-preview" class="active" v-show="showPreviewWindow" :style="{ marginBottom: expandPreviewWindow ? '195px' : '5px' }">
         <label><div class="icon icon-search"></div></label>
-        <div id="toggle-preview" class="active"><div class="icon icon-chevron-down"></div></div>
-        <div class="embed-container">
+        <div id="toggle-preview" :class="{ active: !expandPreviewWindow }" @click="expandPreviewWindow = !expandPreviewWindow"><div class="icon icon-chevron-down"></div></div>
+        <div class="embed-container" :class="{ active: expandPreviewWindow }">
             <!--<iframe id="myiframe" src="./browser-source.html?mode=preview" frameborder="0" allowfullscreen></iframe>// TODO: reenable preview when browser source is reworked-->
         </div>
     </div>
