@@ -49,6 +49,50 @@
                     alt_data_array: [],
                     custom_fonts: {},
                 },
+                
+                selectedLanguage: 'en',
+                translations: {
+                    en: {
+                        animation_time_tooltip: 'Length of the in and out animation.\nDefault: 4 sec.',
+                        active_time_tooltip: "How long the LT is active.\nDefault: 25 sec.",
+                        active_time_monitor_tooltip: "Time the LT has been active in the browser source.",
+                        inactive_time_tooltip: "How long the LT is inactive.\nDefault: 420 sec.",
+                        inactive_time_monitor_tooltip: "Time the LT has been inactive in the browser source.",
+                        lock_active_tooltip: "Lock the active state: Always active.",
+                        oneshot_tooltip: "Oneshot: Turns off the LT Switch when it goes into inactive state.",
+                        custom_fonts_tooltip: "Add fonts from Google Fonts.",
+                        default_logos_tooltip: "Change the default logos of each LT.\nMake sure to copy the logo files into the logos folder.\nYou can use JPG, PNG, TIFF, GIF, etc.\nWith transparency or animated.",
+                        preview_window_tooltip: "Show/hide preview window.",
+                        preview_tooltip: "Show/hide preview of this LT.",
+                        clean_inputs_tooltip: "Clear the text fields and logo.",
+						custom_times_tooltip: "Show/hide custom time settings.",
+                        font_tooltip: "LT Text font.",
+						logo_tooltip: "Show/hide the logo image.",
+						logo_size_tooltip: "Size of the logo image.",
+						shadow_tooltip: "Show/hide shadow.",
+						shadow_amount_tooltip: "Shadow opacity.",
+						background_tooltip: "Enable/disable fill or background colors.",
+						border_thickness_tooltip: "Enable/disable borders.",
+						border_tooltip: "Enable/disable borders.",
+						border_thinkness_amount_tooltip: "Border thickness.",
+						autotrigger_tooltip: "Autotrigger: Turns on the switch automatically when a slot memory is loaded.",
+						autoload_tooltip: "Autoload: Loads automatically the next memory slot every time it goes to the inactive state. Ready to display in the next cycle.",
+						name_transform_tooltip: "Enable/disable uppercase.",
+						name_weight_tooltip: "Enable/disable bold.",
+						info_transform_tooltip: "Enable/disable uppercase.",
+						info_weight_tooltip: "Enable/disable bold.",
+                        style_tooltip: "Style: Changes the look of the LT.",
+						size_tooltip: "Size of the LT.",
+						margin_tooltip: "Horizontal and vertical margin.",
+						inverse_ratio_tooltip: "Ratio between the size of the texts.",
+						line_spacing_tooltip: "Space between texts.",					
+						corners_tooltip: "Round corners.",
+                        edit_title_tooltip: "Double click to edit the title of this LT.",
+                        align_left_tooltip: "Align Left",
+                        align_center_tooltip: "Align Center",
+                        align_right_tooltip: "Align Right",
+                    },
+                },
             };
 
             // Load settings from localStorage
@@ -350,11 +394,11 @@
 
 <div id="alt-panel" class="static-panel-top" style="margin-bottom: 0px">
     <div id="alt-main-config-content"> <!--// Main Settings//-->
-        <label class="switch">
+        <label class="switch" :class="{'switch-left': settings.switchesOnLeft}">
         <input class="checkbox-storable" type="checkbox" v-model="settings.lower_thirds_masterswitch"> <!--"checked" to active switch-->
         <span class="slider round"></span>
         </label>
-        <div class="main-title">
+        <div class="main-title" :class="{'switch-left': settings.switchesOnLeft}">
             <div class="main-icon icon icon-settings"></div>
             <div>Main settings</div>					
         </div>
@@ -363,14 +407,14 @@
             <div id="time-options">
                 <div class="settings-title">Global Times</div>
                 <div class="settings-inputs">
-                    <input class="storable" v-model="settings.global_animation_time" type="number" placeholder="in-out">
-                    <input class="storable" v-model="settings.global_active_time" type="number" placeholder="active" :class="{disabled: settings.global_lock_active}">
-                    <label class="config-btn lock-input">
+                    <input class="storable" v-model="settings.global_animation_time" type="number" placeholder="in-out" :title="translations[selectedLanguage].animation_time_tooltip">
+                    <input class="storable" v-model="settings.global_active_time" type="number" placeholder="active" :class="{disabled: settings.global_lock_active}" :title="translations[selectedLanguage].active_time_tooltip">
+                    <label class="config-btn lock-input" :title="translations[selectedLanguage].lock_active_tooltip">
                         <input class="checkbox-storable" type="checkbox" v-model="settings.global_lock_active">
                         <div class="icon-btn icon icon-lock"></div>
                     </label>
-                    <input class="storable" v-model="settings.global_inactive_time" type="number" placeholder="inactive" :class="{disabled: settings.global_oneshot}">
-                    <label class="config-btn lock-input">
+                    <input class="storable" v-model="settings.global_inactive_time" type="number" placeholder="inactive" :class="{disabled: settings.global_oneshot}" :title="translations[selectedLanguage].inactive_time_tooltip">
+                    <label class="config-btn lock-input" :title="translations[selectedLanguage].oneshot_tooltip">
                         <input class="checkbox-storable" type="checkbox" v-model="settings.global_oneshot">
                         <div class="icon-btn icon icon-oneshot"></div>
                     </label>
@@ -435,17 +479,17 @@
     <div id="sortable">
         <div v-for="(alt_data, index) in settings.alt_data_array" class="sortees" :id="'alt_' + index">
             <div class="alt-config-content">
-                <label class="switch">
+                <label class="switch" :class="{'switch-left': settings.switchesOnLeft}">
                     <input type="checkbox" v-model="alt_data.switch">
                     <span class="slider round"></span>
                 </label>
-                <label class="config-btn preview-btn">
+                <label class="config-btn preview-btn" :title="translations[selectedLanguage].preview_tooltip">
                     <input class="checkbox-storable" type="checkbox" v-model="alt_data.preview">
                     <div class="icon-btn icon icon-search"></div>
                 </label>
-                <div class="drag-handle">
+                <div class="drag-handle" :class="{'switch-left': settings.switchesOnLeft}">
                     <div class="alt-number-icon">{{ index + 1 }}</div>
-                    <div class="renameable title-storable" @dblclick="openTitleEdit(alt_data, index)">
+                    <div class="renameable title-storable" @dblclick="openTitleEdit(alt_data, index)" :title="translations[selectedLanguage].edit_title_tooltip">
                         <input
                             v-if="alt_data.ui.show_title_edit"
                             type="text"
@@ -465,14 +509,14 @@
                             <div>
                                 <div class="align-toggle">
                                     <input class="radio-storable" :id="'alt-' + index + '-align-left'" type="radio" value="left" v-model="alt_data.align" />
-                                    <label :for="'alt-' + index + '-align-left'" onclick=""><div class="icon icon-aling-left"></div></label>
+                                    <label :for="'alt-' + index + '-align-left'" onclick="" :title="translations[selectedLanguage].align_left_tooltip"><div class="icon icon-aling-left"></div></label>
                                     <input class="radio-storable" :id="'alt-' + index + '-align-center'" type="radio" value="center" v-model="alt_data.align" :disabled="alt_data.ui.align_center_disabled"/>
-                                    <label :for="'alt-' + index + '-align-center'" onclick=""><div class="icon icon-aling-center"></div></label>
+                                    <label :for="'alt-' + index + '-align-center'" onclick="" :title="translations[selectedLanguage].align_center_tooltip"><div class="icon icon-aling-center"></div></label>
                                     <input class="radio-storable" :id="'alt-' + index + '-align-right'" type="radio" value="right" v-model="alt_data.align" />
-                                    <label :for="'alt-' + index + '-align-right'" onclick=""><div class="icon icon-aling-right"></div></label>
+                                    <label :for="'alt-' + index + '-align-right'" onclick="" :title="translations[selectedLanguage].align_right_tooltip"><div class="icon icon-aling-right"></div></label>
                                 </div>
                             </div>
-                            <div>
+                            <div :title="translations[selectedLanguage].style_tooltip">
                                 <div class="input-icon icon icon-paint-brush"></div>
                                 <div class="number-input">
                                     <input v-model="alt_data.style" class="storable" min="1" max="3" value="1" type="number" placeholder="1" readonly @input="styleChange(alt_data)">
@@ -480,7 +524,7 @@
                                     <button onclick="this.parentNode.querySelector('input[type=number]').stepUp(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="up"></button>
                                 </div>
                             </div>
-                            <div>
+                            <div :title="translations[selectedLanguage].size_tooltip">
                                 <div class="input-icon icon icon-size"></div>
                                 <div class="number-input">
                                     <input v-model="alt_data.size" class="storable" min="10" max="50" type="number" placeholder="24">
@@ -488,7 +532,7 @@
                                     <button onclick="this.parentNode.querySelector('input[type=number]').stepUp(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="up"></button>
                                 </div>
                             </div>							
-                            <div class="margin-config group">
+                            <div class="margin-config group" :title="translations[selectedLanguage].margin_tooltip">
                                 <div class="input-icon icon icon-position"></div>
                                 <div class="number-input">
                                     <input v-model="alt_data.margin_h" class="storable" min="0" max="100" type="number" placeholder="4">
@@ -503,7 +547,7 @@
                             </div>
                         </div>
                         <div class="grid-row">
-                            <div>
+                            <div :title="translations[selectedLanguage].inverse_ratio_tooltip">
                                 <div class="input-icon icon icon-text-height"></div>
                                     <div class="number-input">
                                     <input v-model="alt_data.inverse_ratio" class="storable" min="0" max="10" type="number" placeholder="9">
@@ -511,7 +555,7 @@
                                     <button onclick="this.parentNode.querySelector('input[type=number]').stepUp(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="up"></button>
                                 </div>
                             </div>
-                            <div>
+                            <div :title="translations[selectedLanguage].line_spacing_tooltip">
                                 <div class="input-icon icon icon-line-spacing"></div>
                                     <div class="number-input">
                                     <input v-model="alt_data.line_spacing" class="storable" min="-5" max="5" type="number" placeholder="0">
@@ -519,7 +563,7 @@
                                     <button onclick="this.parentNode.querySelector('input[type=number]').stepUp(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="up"></button>
                                 </div>
                             </div>									
-                            <div class="font-config group">
+                            <div class="font-config group" :title="translations[selectedLanguage].font_tooltip">
                                 <div class="input-icon icon icon-font"></div>
                                 <select class="font" v-model="alt_data.font" :style="{ fontFamily: alt_data.font }">
                                     <option v-for="font in allFontKeys" :value="font">{{ font }}</option>
@@ -528,29 +572,29 @@
                         </div>
                         <div class="grid-row">
                             <div>
-                                <label class="config-btn">
+                                <label class="config-btn" :title="translations[selectedLanguage].logo_tooltip">
                                     <input v-model="alt_data.logo_switch" class="checkbox-storable" type="checkbox" :disabled="alt_data.ui.logo_disabled">
                                     <div class="icon-btn icon icon-image"></div>
                                 </label>									
-                                <div class="number-input">
+                                <div class="number-input" :title="translations[selectedLanguage].logo_size_tooltip">
                                     <input v-model="alt_data.logo_size" class="storable" min="-10" max="10" type="number" placeholder="0" :class="{disabled: !alt_data.logo_switch || alt_data.ui.logo_size_disabled}" :disabled="!alt_data.logo_switch || alt_data.ui.logo_size_disabled">
                                     <button onclick="this.parentNode.querySelector('input[type=number]').stepDown(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="down"></button>
                                     <button onclick="this.parentNode.querySelector('input[type=number]').stepUp(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="up"></button>
                                 </div>
                             </div>										
                             <div>
-                                <label class="config-btn">
+                                <label class="config-btn" :title="translations[selectedLanguage].shadow_tooltip">
                                     <input class="checkbox-storable" type="checkbox" v-model="alt_data.shadow">
                                     <div class="icon-btn icon icon-shadow"></div>
                                 </label>
-                                <div class="number-input">
+                                <div class="number-input" :title="translations[selectedLanguage].shadow_amount_tooltip">
                                     <input v-model="alt_data.shadow_amount" class="storable" min="1" max="10" type="number" placeholder="5" :class="{disabled: !alt_data.shadow}" :disabled="!alt_data.shadow">
                                     <button onclick="this.parentNode.querySelector('input[type=number]').stepDown(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="down"></button>
                                     <button onclick="this.parentNode.querySelector('input[type=number]').stepUp(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="up"></button>
                                 </div>
                             </div>
                             <div>
-                                <label class="config-btn">
+                                <label class="config-btn" :title="translations[selectedLanguage].background_tooltip">
                                     <input v-model="alt_data.background_switch" class="checkbox-storable" type="checkbox">
                                     <div class="icon-btn icon icon-fill-drip"></div>
                                 </label>
@@ -563,7 +607,7 @@
                             </div>
                         </div>
                         <div class="grid-row">
-                            <div>
+                            <div :title="translations[selectedLanguage].corners_tooltip">
                                 <div class="input-icon icon icon-corner"></div>
                                 <div class="number-input">
                                     <input v-model="alt_data.corners" class="storable" min="0" max="10" type="number" placeholder="0">
@@ -572,18 +616,18 @@
                                 </div>
                             </div>
                             <div>
-                                <label class="config-btn">
+                                <label class="config-btn" :title="translations[selectedLanguage].border_tooltip">
                                     <input class="checkbox-storable twin-checkbox" type="checkbox" v-model="alt_data.border_switch">
                                     <div class="icon-btn icon icon-thickness"></div>
                                 </label>
-                                <div class="number-input">
+                                <div class="number-input" :title="translations[selectedLanguage].border_thickness_tooltip">
                                     <input v-model="alt_data.border_thickness_amount" class="storable" min="1" max="10" type="number" placeholder="4" :class="{disabled: !alt_data.border_switch}" :disabled="!alt_data.border_switch">
                                     <button onclick="this.parentNode.querySelector('input[type=number]').stepDown(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="down"></button>
                                     <button onclick="this.parentNode.querySelector('input[type=number]').stepUp(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="up"></button>
                                 </div>
                             </div>
                             <div>
-                                <label class="config-btn">
+                                <label class="config-btn" :title="translations[selectedLanguage].border_tooltip">
                                     <input class="checkbox-storable" type="checkbox" v-model="alt_data.border_switch">
                                     <div class="icon-btn icon icon-pen"></div>
                                 </label>
@@ -604,11 +648,11 @@
                     <div class="textfields-container">
                         <input class="name" type="text" placeholder="Name" v-model="alt_data.name">
                         <div class="name-appearance">
-                            <label class="config-btn small">
+                            <label class="config-btn small" :title="translations[selectedLanguage].name_transform_tooltip">
                                 <input type="checkbox" class="name-transform" v-model="alt_data.name_transform">
                                 <div class="icon-btn icon small icon-uppercase"></div>
                             </label>
-                            <label class="config-btn small">
+                            <label class="config-btn small" :title="translations[selectedLanguage].name_weight_tooltip">
                                 <input type="checkbox" class="name-weight" v-model="alt_data.name_weight">
                                 <div class="icon-btn icon small icon-bold"></div>
                             </label>
@@ -616,11 +660,11 @@
                         </div>
                         <input type="text" class="info" placeholder="Info" v-model="alt_data.info">
                         <div class="info-appearance">
-                            <label class="config-btn small">
+                            <label class="config-btn small" :title="translations[selectedLanguage].info_transform_tooltip">
                                 <input type="checkbox" class="info-transform" v-model="alt_data.info_transform">
                                 <div class="icon-btn icon small icon-uppercase"></div>
                             </label>
-                            <label class="config-btn small">
+                            <label class="config-btn small" :title="translations[selectedLanguage].info_weight_tooltip">
                                 <input type="checkbox" class="info-weight" v-model="alt_data.info_weight">
                                 <div class="icon-btn icon small icon-bold"></div>
                             </label>
@@ -630,7 +674,7 @@
                     </div>
                 </div>
                 <div class="panel-bottom">
-                    <div @click="alt_data.name = null; alt_data.info = null" class="clean"><div class="icon icon-cross"></div></div>
+                    <div @click="alt_data.name = null; alt_data.info = null; alt_data.logo_image = null" class="clean" :title="translations[selectedLanguage].clean_inputs_tooltip"><div class="icon icon-cross"></div></div>
                     <ul class="slots-wrapper">
                         <li v-for="(slot, id) in alt_data.slots" class="slot-item"
                             @mousedown="slotLongPressStart(alt_data, slot, $event)"
@@ -654,32 +698,32 @@
                         <li class="slot-item empty-slot" @click="slotClick(alt_data, slot)"></li>
                     </ul>
                     <div class="time-bar">
-                        <div>{{ alt_data.active_time_monitor }}</div>
-                        <div>{{ alt_data.inactive_time_monitor }}</div>
+                        <div :title="translations[selectedLanguage].active_time_monitor_tooltip">{{ alt_data.active_time_monitor }}</div>
+                        <div :title="translations[selectedLanguage].inactive_time_monitor_tooltip">{{ alt_data.inactive_time_monitor }}</div>
                     </div>
-                    <label class="config-btn">
+                    <label class="config-btn" :title="translations[selectedLanguage].autotrigger_tooltip">
                         <input class="checkbox-storable" type="checkbox" v-model="alt_data.autotrigger">
                         <div class="icon-btn icon icon-autotrigger"></div>
                     </label>
-                    <label class="config-btn">
+                    <label class="config-btn" :title="translations[selectedLanguage].autoload_tooltip">
                         <input class="checkbox-storable" type="checkbox" v-model="alt_data.autoload">
                         <div class="icon-btn icon icon-sync"></div>
                     </label>
-                    <label class="custom-times" @click="alt_data.ui.custom_times_open = !alt_data.ui.custom_times_open" :class="{active: alt_data.ui.custom_times_open}">
+                    <label class="custom-times" @click="alt_data.ui.custom_times_open = !alt_data.ui.custom_times_open" :class="{active: alt_data.ui.custom_times_open}" :title="translations[selectedLanguage].custom_times_tooltip">
                         <div class="icon-btn icon icon-clock"></div>
                     </label>
                     <div v-show="alt_data.ui.custom_times_open">
                         <div class="alt-time-options">
                             <div class="settings-title">Times</div>
                             <div class="settings-inputs">
-                                <input class="storable" v-model="alt_data.animation_time" type="number" placeholder="in-out">
-                                <input class="storable" v-model="alt_data.active_time" type="number" placeholder="active" :class="{disabled: alt_data.lock_active || settings.global_lock_active}">
-                                <label class="config-btn lock-input">
+                                <input class="storable" v-model="alt_data.animation_time" type="number" placeholder="in-out" :title="translations[selectedLanguage].animation_time_tooltip">
+                                <input class="storable" v-model="alt_data.active_time" type="number" placeholder="active" :class="{disabled: alt_data.lock_active || settings.global_lock_active}" :title="translations[selectedLanguage].active_time_tooltip">
+                                <label class="config-btn lock-input" :title="translations[selectedLanguage].lock_active_tooltip">
                                     <input class="checkbox-storable" type="checkbox" v-model="alt_data.lock_active">
                                     <div class="icon-btn icon icon-lock"></div>
                                 </label>
-                                <input class="storable" v-model="alt_data.inactive_time" type="number" placeholder="inactive" :class="{disabled: alt_data.oneshot || settings.global_oneshot}">
-                                <label class="config-btn lock-input">
+                                <input class="storable" v-model="alt_data.inactive_time" type="number" placeholder="inactive" :class="{disabled: alt_data.oneshot || settings.global_oneshot}" :title="translations[selectedLanguage].inactive_time_tooltip">
+                                <label class="config-btn lock-input" :title="translations[selectedLanguage].oneshot_tooltip">
                                     <input class="checkbox-storable" type="checkbox" v-model="alt_data.oneshot">
                                     <div class="icon-btn icon icon-oneshot"></div>
                                 </label>
