@@ -150,7 +150,7 @@
                     inactive_time: null,
                     inactive_time_monitor: 0,
                     info: null,
-                    info_color: null,
+                    info_color: '#8A8A8A',
                     info_size: null,
                     info_transform: false,
                     info_weight: false,
@@ -165,7 +165,7 @@
                     margin_h: 4,
                     margin_v: 4,
                     name: null,
-                    name_color: null,
+                    name_color: '#F2F2F2',
                     name_size: null,
                     name_transform: true,
                     name_weight: true,
@@ -175,10 +175,10 @@
                     shadow_amount: 5,
                     size: 24,
                     style: 1,
-                    style_color_1: null,
-                    style_color_2: null,
-                    style_color_3: null,
-                    style_color_4: null,
+                    style_color_1: '#D54141',
+                    style_color_2: '#222222',
+                    style_color_3: '#D54141',
+                    style_color_4: '#222222',
                     switch: false,
                     turnoff: false,
                     waiting_time: null,
@@ -189,7 +189,12 @@
                     top_panel_open: false,
                     show_title_edit: false,
                 };
-                this.settings.alt_data_array.push(newAltData);  
+                this.settings.alt_data_array.push(newAltData);
+
+                this.$nextTick(() => {
+                    const alt_panel = document.getElementById('alt_' + (this.settings.alt_data_array.length - 1));
+                    window.jscolor.install(alt_panel);
+                });
             },
             openLogoPopup(alt_data) {
                 console.log(alt_data);
@@ -499,9 +504,9 @@
                                 </label>
                                 <div class="fill-color-appearance" :class="{disabled: !alt_data.background_switch}" :disabled="!alt_data.background_switch">
                                     <div class="tool-tittle">Clr 1</div>
-                                    <input class="storable" v-model="alt_data.style_color_1" data-jscolor="{width:100, padding:5, borderRadius:3, borderWidth:0, controlBorderWidth:0, backgroundColor:'#1f1e1f', position:'right', shadow:true, previewSize:60}">
+                                    <input class="storable" :value="alt_data.style_color_1" @change="alt_data.style_color_1 = $event.target.value" data-jscolor="{width:100, padding:5, borderRadius:3, borderWidth:0, controlBorderWidth:0, backgroundColor:'#1f1e1f', position:'right', shadow:true, previewSize:60}">
                                     <div class="tool-tittle">Clr 2</div>
-                                    <input class="storable" v-model="alt_data.style_color_2" data-jscolor="{width:100, padding:5, borderRadius:3, borderWidth:0, controlBorderWidth:0, backgroundColor:'#1f1e1f', position:'right', shadow:true, previewSize:60}">
+                                    <input class="storable" :value="alt_data.style_color_2" @change="alt_data.style_color_2 = $event.target.value" data-jscolor="{width:100, padding:5, borderRadius:3, borderWidth:0, controlBorderWidth:0, backgroundColor:'#1f1e1f', position:'right', shadow:true, previewSize:60}">
                                 </div>
                             </div>
                         </div>
@@ -532,9 +537,9 @@
                                 </label>
                                 <div class="border-color-appearance" :class="{disabled: !alt_data.border_switch}" :disabled="!alt_data.border_switch">
                                     <div class="tool-tittle">Clr 3</div>
-                                    <input class="storable" v-model="alt_data.style_color_3" data-jscolor="{width:100, padding:5, borderRadius:3, borderWidth:0, controlBorderWidth:0, backgroundColor:'#1f1e1f', position:'right', shadow:true, previewSize:60}">
+                                    <input class="storable" :value="alt_data.style_color_3"  @change="alt_data.style_color_3 = $event.target.value" data-jscolor="{width:100, padding:5, borderRadius:3, borderWidth:0, controlBorderWidth:0, backgroundColor:'#1f1e1f', position:'right', shadow:true, previewSize:60}">
                                     <div class="tool-tittle">Clr 4</div>
-                                    <input class="storable" v-model="alt_data.style_color_4" data-jscolor="{width:100, padding:5, borderRadius:3, borderWidth:0, controlBorderWidth:0, backgroundColor:'#1f1e1f', position:'right', shadow:true, previewSize:60}">
+                                    <input class="storable" :value="alt_data.style_color_4" @change="alt_data.style_color_4 = $event.target.value" data-jscolor="{width:100, padding:5, borderRadius:3, borderWidth:0, controlBorderWidth:0, backgroundColor:'#1f1e1f', position:'right', shadow:true, previewSize:60}">
                                 </div>
                             </div>
                         </div>
@@ -555,7 +560,7 @@
                                 <input type="checkbox" class="name-weight" v-model="alt_data.name_weight">
                                 <div class="icon-btn icon small icon-bold"></div>
                             </label>
-                            <input class="name-color" data-jscolor="{width:100, padding:5, borderRadius:3, borderWidth:0, controlBorderWidth:0, backgroundColor:'#1f1e1f', position:'right', shadow:true, previewSize:60}" v-model="alt_data.name_color">
+                            <input class="name-color" data-jscolor="{width:100, padding:5, borderRadius:3, borderWidth:0, controlBorderWidth:0, backgroundColor:'#1f1e1f', position:'right', shadow:true, previewSize:60}" :value="alt_data.name_color" @change="alt_data.name_color = $event.target.value">
                         </div>
                         <input type="text" class="info" placeholder="Info" v-model="alt_data.info">
                         <div class="info-appearance">
@@ -567,7 +572,7 @@
                                 <input type="checkbox" class="info-weight" v-model="alt_data.info_weight">
                                 <div class="icon-btn icon small icon-bold"></div>
                             </label>
-                            <input class="info-color" data-jscolor="{width:100, padding:5, borderRadius:3, borderWidth:0, controlBorderWidth:0, backgroundColor:'#1f1e1f', position:'right', shadow:true, previewSize:60}" v-model="alt_data.info_color">
+                            <input class="info-color" data-jscolor="{width:100, padding:5, borderRadius:3, borderWidth:0, controlBorderWidth:0, backgroundColor:'#1f1e1f', position:'right', shadow:true, previewSize:60}" :value="alt_data.info_color" @change="alt_data.info_color = $event.target.value">
                         </div>	
                         <div style="clear: both"></div>
                     </div>

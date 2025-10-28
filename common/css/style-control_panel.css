@@ -606,16 +606,31 @@ input:checked + .slider:before {
   color: #828282;
 }
 .tool-tittle {
-    line-height: 14px;
-    font-size: 9px;
+    line-height: 16px;
+    font-size: 8px;
     text-transform: uppercase;
     font-weight: 600;
-    margin: 4px 0px 4px 0px;
+    margin: 4px 0px 4px 2px;
     cursor: default;
 }
 .alt-config-content .style-color-1 + .tool-tittle {
     margin-left: 1px;
 }
+.fill-color-appearance .jscolor,
+.border-color-appearance .jscolor {
+    width: 45px;
+    height: 15px;
+    border: none;
+    border-radius: var(--element-radius);
+    padding: 3px;
+    float: right;
+    font-size: 9px;
+    transition: 0.1s;
+    cursor: pointer;
+    text-align: center;
+    margin: 4px;
+}
+
 	
 .panel button{
 	/* background: var(--obs-button-background);
