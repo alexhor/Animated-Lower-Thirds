@@ -31,6 +31,8 @@
                 select_image_popup_open: false,
                 select_image_popup_source: null,
                 select_image_popup_image_data: null,
+                longPressTimer: null,
+                longPressTarget: null,
                 preinstalled_font_list: ["'Open Sans', sans-serif", "'Poppins', sans-serif", "'Raleway', sans-serif", "'Anonymous Pro', monospace", "'Patua One', cursive", "'Abril Fatface', cursive", "'Lora', serif", "'Cookie', cursive", "'Oleo Script', cursive", "'Kalam', cursive", "'Fredoka One', cursive"],
 
                 settings: {
@@ -181,16 +183,6 @@
                     turnoff: false,
                     waiting_time: null,
                     slots: [
-                        { id: 1 },
-                        { id: 2 },
-                        { id: 3 },
-                        { id: 4 },
-                        { id: 5 },
-                        { id: 6 },
-                        { id: 7 },
-                        { id: 8 },
-                        { id: 9 },
-                        { id: 10 },
                     ],
                     // UI settings: don't save to localStorage
                     custom_times_open: false,
@@ -230,6 +222,70 @@
                         inputRef[0].focus();
                     }
                 });
+            },
+            slotClick(alt_data, slot) {
+                if (this.longPressTarget && this.longPressTarget.classList.contains('delete')) return;
+
+                if (!slot) {
+                    if (!alt_data.name && !alt_data.info) return;
+                    slot = { name: null, info: null, logo: null };
+                    alt_data.slots.push(slot);
+                }
+
+                if (slot.name || slot.info) {
+                    // Stored slot clicked, load its data into current alt_data
+                    alt_data.name = slot.name;
+                    alt_data.info = slot.info;
+                    alt_data.logo_image = slot.logo;
+                }
+                else {
+                    // Empty slot clicked, load current alt_data into it
+                    slot.name = alt_data.name;
+                    slot.info = alt_data.info;
+                    slot.logo = alt_data.logo_image;
+                }
+            },
+            slotLongPressStart(alt_data, slot, $event) {
+                const self = this;
+                clearTimeout(this.longPressTimer);
+                self.longPressTarget = $event.target;
+                // Start a timer for long press (e.g., 800ms)
+                this.longPressTimer = setTimeout(() => {
+                    self.longPressTarget.classList.add('delete');
+                }, 800);
+            },
+            slotLongPressEnd(alt_data, slot, $event) {
+                const self = this;
+                // Check if the long press target is the same as the current slot
+                if (self.longPressTarget === $event.target && self.longPressTarget.classList.contains('delete')) {
+                    // Long press detected, clear the slot
+                    slot.name = null;
+                    slot.info = null;
+                    slot.logo = null;
+
+                    // Remove empty slots at the end
+                    while (alt_data.slots.length > 0) {
+                        const lastSlot = alt_data.slots[alt_data.slots.length - 1];
+                        if (!lastSlot.name && !lastSlot.info && !lastSlot.logo) {
+                            alt_data.slots.pop();
+                        } else {
+                            break;
+                        }
+                    }
+                }
+                else {
+                    // Short press, treat as normal click
+                    this.slotClick(alt_data, slot);
+                }
+
+                if (self.longPressTarget) self.longPressTarget.classList.remove('delete');
+                self.longPressTarget = null;
+                clearTimeout(this.longPressTimer);
+            },
+            slotLongPressCancel() {
+                if (self.longPressTarget) self.longPressTarget.classList.remove('delete');
+                self.longPressTarget = null;
+                clearTimeout(this.longPressTimer);
             },
         },
     }).mount('#alt-panel')
@@ -518,13 +574,21 @@
                 </div>
                 <div class="panel-bottom">
                     <div @click="alt_data.name = null; alt_data.info = null" class="clean"><div class="icon icon-cross"></div></div>
-                    <ul :id="'alt-' + index + '-memory-slots'">
-                        <li v-for="slot in alt_data.slots" :id="'alt-' + index + '-slot-' + slot.id">
-                            <div class="slot-number">{{slot.id}}</div>
-                            <div class="slot-storable stored-name" :id="'alt-' + index + '-name-' + slot.id"></div>
-                            <div class="slot-storable stored-info" :id="'alt-' + index + '-info-' + slot.id"></div>
-                            <div class="slot-storable stored-logo" :id="'alt-' + index + '-logo-' + slot.id"></div>
+                    <ul class="slots-wrapper">
+                        <li v-for="(slot, id) in alt_data.slots" class="slot-item"
+                            @mousedown="slotLongPressStart(alt_data, slot, $event)"
+                            @touchstart="slotLongPressStart(alt_data, slot, $event)"
+                            @mouseup="slotLongPressEnd(alt_data, slot, $event)"
+                            @mouseleave="slotLongPressCancel"
+                            @touchend="slotLongPressEnd(alt_data, slot, $event)"
+                            :class="{stored: slot.name || slot.info, 'active-slot': slot.name == alt_data.name && slot.info == alt_data.info && slot.logo == alt_data.logo_image }"
+                        >
+                            <div class="slot-number" v-show="!settings.hideMemorySlotNumbers">{{ id + 1 }}</div>
+                            <div class="slot-storable stored-name">{{ slot.name }}</div>
+                            <div class="slot-storable stored-info">{{ slot.info }}</div>
+                            <div class="slot-storable stored-logo">{{ slot.logo }}</div>
                         </li>
+                        <li class="slot-item empty-slot" @click="slotClick(alt_data, slot)"></li>
                     </ul>
                     <div class="time-bar">
                         <div>{{ alt_data.active_time_monitor }}</div>
