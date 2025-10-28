@@ -640,6 +640,12 @@
                             @touchend="slotLongPressEnd(alt_data, slot, $event)"
                             :class="{stored: slot.name || slot.info, 'active-slot': slot.name == alt_data.name && slot.info == alt_data.info && slot.logo == alt_data.logo_image }"
                         >
+                            <span class="tooltiptext" v-show="settings.showTooltipsWithStoredContent && (slot.name || slot.info)">
+                                {{ slot.name }}<br>{{ slot.info }}
+                                <hr>
+                                <p>Click and hold to delete.</p>
+                            </span>
+
                             <div class="slot-number" v-show="!settings.hideMemorySlotNumbers">{{ id + 1 }}</div>
                             <div class="slot-storable stored-name">{{ slot.name }}</div>
                             <div class="slot-storable stored-info">{{ slot.info }}</div>
@@ -739,7 +745,7 @@
         </div>
     </div>
 
-    <div id="alt-preview" class="active" v-show="showPreviewWindow" :style="{ marginBottom: expandPreviewWindow ? '195px' : '5px' }">
+    <div id="alt-preview" class="active" v-show="settings.showPreviewWindow" :style="{ marginBottom: expandPreviewWindow ? '195px' : '5px' }">
         <label><div class="icon icon-search"></div></label>
         <div id="toggle-preview" :class="{ active: !expandPreviewWindow }" @click="expandPreviewWindow = !expandPreviewWindow"><div class="icon icon-chevron-down"></div></div>
         <div class="embed-container" :class="{ active: expandPreviewWindow }">
