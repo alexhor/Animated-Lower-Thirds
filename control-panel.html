@@ -78,11 +78,17 @@
             settings: {
                 handler(new_settings, old_settings) {
                     var settings_copy = JSON.parse(JSON.stringify(new_settings));
+                    // Don't store lower_thirds_masterswitch
+                    settings_copy.lower_thirds_masterswitch = false;
+
+                    // Process each alt_data before saving
                     settings_copy.alt_data_array.forEach(function(alt_data) {
                         // Cleanup UI settings before saving
                         delete alt_data.custom_times_open;
                         delete alt_data.top_panel_open;
                         delete alt_data.show_title_edit;
+                        // Don't store main switch
+                        alt_data.switch = false;
                         // Calculate values
                         alt_data.name_size = 1 + alt_data.inverse_ratio * 0.1;
 					    alt_data.info_size = 2 - alt_data.inverse_ratio * 0.1;
