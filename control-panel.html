@@ -78,11 +78,17 @@
             settings: {
                 handler(new_settings, old_settings) {
                     var settings_copy = JSON.parse(JSON.stringify(new_settings));
-                    // Cleanup UI settings before saving
                     settings_copy.alt_data_array.forEach(function(alt_data) {
+                        // Cleanup UI settings before saving
                         delete alt_data.custom_times_open;
                         delete alt_data.top_panel_open;
                         delete alt_data.show_title_edit;
+                        // Calculate values
+                        alt_data.name_size = 1 + alt_data.inverse_ratio * 0.1;
+					    alt_data.info_size = 2 - alt_data.inverse_ratio * 0.1;
+                        alt_data.logo_size = Number(alt_data.logo_size) * 0.25 + 3.5;
+                        alt_data.shadow_amount = Number(alt_data.shadow_amount) * 0.1;
+                        alt_data.corners = Number(alt_data.corners) * 0.25;
                     });
                     localStorage.setItem('lowerThirdsSettings', JSON.stringify(settings_copy));
 
