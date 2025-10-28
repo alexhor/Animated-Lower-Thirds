@@ -435,30 +435,30 @@
                             <div>
                                 <div class="input-icon icon icon-paint-brush"></div>
                                 <div class="number-input">
-                                    <input v-model="alt_data.style" class="storable" min="1" max="3" value="1" type="number" placeholder="1" readonly>
-                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown()" class="down"></button>
-                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp()" class="up"></button>
+                                    <input v-model="alt_data.style" class="storable" min="1" max="3" value="1" type="number" placeholder="1" readonly @input="styleChange(alt_data)">
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="down"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="up"></button>
                                 </div>
                             </div>
                             <div>
                                 <div class="input-icon icon icon-size"></div>
                                 <div class="number-input">
                                     <input v-model="alt_data.size" class="storable" min="10" max="50" type="number" placeholder="24">
-                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown()" class="down"></button>
-                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp()" class="up"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="down"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="up"></button>
                                 </div>
                             </div>							
                             <div class="margin-config group">
                                 <div class="input-icon icon icon-position"></div>
                                 <div class="number-input">
                                     <input v-model="alt_data.margin_h" class="storable" min="0" max="100" type="number" placeholder="4">
-                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown()" class="down"></button>
-                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp()" class="up"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="down"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="up"></button>
                                 </div>
                                 <div class="number-input input-no-icon">
                                     <input v-model="alt_data.margin_v" class="storable" min="0" max="55" type="number" placeholder="4">
-                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown()" class="down"></button>
-                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp()" class="up"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="down"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="up"></button>
                                 </div>
                             </div>
                         </div>
@@ -467,16 +467,16 @@
                                 <div class="input-icon icon icon-text-height"></div>
                                     <div class="number-input">
                                     <input v-model="alt_data.inverse_ratio" class="storable" min="0" max="10" type="number" placeholder="9">
-                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown()" class="down"></button>
-                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp()" class="up"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="down"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="up"></button>
                                 </div>
                             </div>
                             <div>
                                 <div class="input-icon icon icon-line-spacing"></div>
                                     <div class="number-input">
                                     <input v-model="alt_data.line_spacing" class="storable" min="-5" max="5" type="number" placeholder="0">
-                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown()" class="down"></button>
-                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp()" class="up"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="down"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="up"></button>
                                 </div>
                             </div>									
                             <div class="font-config group">
@@ -494,8 +494,8 @@
                                 </label>									
                                 <div class="number-input">
                                     <input v-model="alt_data.logo_size" class="storable" min="-10" max="10" type="number" placeholder="0" :class="{disabled: !alt_data.logo_switch}" :disabled="!alt_data.logo_switch">
-                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown()" class="down"></button>
-                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp()" class="up"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="down"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="up"></button>
                                 </div>
                             </div>										
                             <div>
@@ -505,8 +505,8 @@
                                 </label>
                                 <div class="number-input">
                                     <input v-model="alt_data.shadow_amount" class="storable" min="1" max="10" type="number" placeholder="5" :class="{disabled: !alt_data.shadow}" :disabled="!alt_data.shadow">
-                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown()" class="down"></button>
-                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp()" class="up"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="down"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="up"></button>
                                 </div>
                             </div>
                             <div>
@@ -527,8 +527,8 @@
                                 <div class="input-icon icon icon-corner"></div>
                                 <div class="number-input">
                                     <input v-model="alt_data.corners" class="storable" min="0" max="10" type="number" placeholder="0">
-                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown()" class="down"></button>
-                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp()" class="up"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="down"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="up"></button>
                                 </div>
                             </div>
                             <div>
@@ -538,8 +538,8 @@
                                 </label>
                                 <div class="number-input">
                                     <input v-model="alt_data.border_thickness_amount" class="storable" min="1" max="10" type="number" placeholder="4" :class="{disabled: !alt_data.border_switch}" :disabled="!alt_data.border_switch">
-                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown()" class="down"></button>
-                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp()" class="up"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="down"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="up"></button>
                                 </div>
                             </div>
                             <div>
