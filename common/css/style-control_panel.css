@@ -442,6 +442,9 @@ body.browser-source.lower-thirds{
 .alt-config-content label.custom-times.active > .icon-btn {
   background-color: var(--main-color);
 }
+.add-lower-third-btn {
+  cursor: pointer;
+}
 .alt-config-content label.custom-times > .icon-btn.active,
 .add-lower-third-btn:focus .icon, .add-lower-third-btn:hover .icon, .add-lower-third-btn:active .icon {
   background-color: var(--main-color);
