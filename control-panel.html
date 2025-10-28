@@ -20,7 +20,6 @@
     Vue.createApp({
         data() {
             var data = {
-                lower_thirds_masterswitch: false,
                 global_accordion_open: false,
                 global_more_settings_open: false,
                 global_tab_open: 'appearance',
@@ -36,6 +35,7 @@
                 preinstalled_font_list: ["'Open Sans', sans-serif", "'Poppins', sans-serif", "'Raleway', sans-serif", "'Anonymous Pro', monospace", "'Patua One', cursive", "'Abril Fatface', cursive", "'Lora', serif", "'Cookie', cursive", "'Oleo Script', cursive", "'Kalam', cursive", "'Fredoka One', cursive"],
 
                 settings: {
+                    lower_thirds_masterswitch: false,
                     showPreviewWindow: false,
                     hideMemorySlotNumbers: false,
                     switchesOnLeft: false,
@@ -305,7 +305,7 @@
 <div id="alt-panel" class="static-panel-top" style="margin-bottom: 0px">
     <div id="alt-main-config-content"> <!--// Main Settings//-->
         <label class="switch">
-        <input class="checkbox-storable" type="checkbox" v-model="lower_thirds_masterswitch"> <!--"checked" to active switch-->
+        <input class="checkbox-storable" type="checkbox" v-model="settings.lower_thirds_masterswitch"> <!--"checked" to active switch-->
         <span class="slider round"></span>
         </label>
         <div class="main-title">
