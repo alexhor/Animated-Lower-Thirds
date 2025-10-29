@@ -173,7 +173,11 @@
             },
             addCustomFont() {
                 if (this.newFontName && this.newFontUrl) {
+                    this.newFontUrl = this.newFontUrl.replace(/^\s*@import\s*/, '').replace(/^\s*url\(\s*["']\s*/, '').replace(/\s*["']\s*\)\s*;?\s*$/, '');
                     this.settings.custom_fonts[this.newFontName] = this.newFontUrl;
+
+                    this.sendFontsToSource(this.newFontUrl);
+
                     this.newFontName = '';
                     this.newFontUrl = '';
                 }
@@ -464,6 +468,7 @@
 
 				if (received_data.resend) {
 					this.sendDataToSource();
+                    this.sendFontsToSource();
 				} else {
 					for (var i = 0; i < this.settings.alt_data_array.length; i++) {
 						var alt_data = this.settings.alt_data_array[i];
@@ -475,6 +480,13 @@
                         if (received_alt_data.turnoff) alt_data.switch = false;
 					}
 				}
+            },
+            sendFontsToSource(singleUrl=null) {
+                if (singleUrl) {
+                    bcf.postMessage({new_font_list: [singleUrl]});
+                } else {
+                    bcf.postMessage({new_font_list: Object.values(this.settings.custom_fonts)});
+                }
             },
         },
     }).mount('#alt-panel')
@@ -534,12 +546,12 @@
                         <ul>
                             <li class="settings-inputs">
                                 <input v-model="newFontName" placeholder="Font Family">
-                                <input v-model="newFontUrl" placeholder="@import url">
+                                <input v-model="newFontUrl" placeholder="url to be used with @import">
                                 <div class="add" id="add-new-font" @click="addCustomFont"><div class="icon icon-plus-square"></div></div>
                             </li>
                             <li class="settings-inputs" v-for="(font_url, font_name) in settings.custom_fonts">
                                 <input :value="font_name" placeholder="Font Family" readonly>
-                                <input :value="font_url" placeholder="@import url" readonly>
+                                <input :value="font_url" placeholder="url to be used with @import" readonly>
                                 <div class="delete-font" @click="delete settings.custom_fonts[font_name]"><div class="icon icon-trash"></div></div>
                             </li>
                         </ul>

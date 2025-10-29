@@ -484,9 +484,8 @@
 
 		bcf.onmessage = function (ev) {
 			received_data = ev.data;
-			new_font = received_data.new_font_to_send;
+			const new_font = received_data.new_font_list_to_send.join(';\n');
 
-			//console.log(new_font);
 			$('head').append('<style>' + new_font + '</style>');
 		}
 
