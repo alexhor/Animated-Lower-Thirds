@@ -313,7 +313,6 @@
 			
 			// Process each lower third data
 			received_data.alt_data_array.forEach(function(alt_data) {
-				console.log(alt_data);
 				if (!(alt_data.index in alt_display_data_object)) {
 					alt_display_data_object[alt_data.index] = JSON.parse(JSON.stringify(default_alt_display_data));
 					// Add the lower third HTML
@@ -332,7 +331,7 @@
 				document.getElementById("alt-" + alt_data.index + "-info").innerHTML = alt_data.info;
 
 				// Adjust incoming data according to switches
-				if (alt_data.background_switch == "false") {
+				if (alt_data.background_switch == false) {
 					alt_data.style_color_1 = "none";
 					alt_data.style_color_2 = "none";
 				}
@@ -340,7 +339,7 @@
 				alt_data.line_spacing = alt_data.line_spacing * 0.1;
 				alt_data.border_thickness_amount = alt_data.border_thickness_amount * 0.1;
 
-				if (alt_data.border_switch == "false") {
+				if (alt_data.border_switch == false) {
 					alt_data.style_color_3 = "none";
 					alt_data.style_color_4 = "none";
 					alt_data.border_thickness_amount = 0;
@@ -369,7 +368,7 @@
 				}
 
 				//Check the switches
-				if (alt_data.switch == "false" || alt_data.name.length == 0 || alt_data.info.length == 0) {// TODO: check if this means that info has to be filled. We don't want that. Either name or info can be empty
+				if (alt_data.switch == false || alt_data.name.length == 0 || alt_data.info.length == 0) {// TODO: check if this means that info has to be filled. We don't want that. Either name or info can be empty
 					if(alt_display_data.canIn){
 						alt_display_data.canIn = false;
 						stopTimeCount(alt_display_data);
@@ -386,7 +385,7 @@
 
 				//Change the alignment of the lower third
 				if (alt_data.align != alt_display_data.align_old){
-					if (alt_data.switch == "false"){
+					if (alt_data.switch == false){
 						document.getElementById("lower-third-" + alt_data.index).classList.add("hide-anim");
 					}
 					document.getElementById("lower-third-" + alt_data.index).classList.replace("left", alt_data.align);
@@ -397,7 +396,7 @@
 
 				//Change the style of the lower third
 				if (alt_data.style != alt_display_data.style_old){
-					if (alt_data.switch == "false"){
+					if (alt_data.switch == false){
 						document.getElementById("lower-third-" + alt_data.index).classList.add("hide-anim");
 					}
 					document.getElementById("lower-third-" + alt_data.index).classList.replace("style-1", "style-" + alt_data.style);// TODO: add possibility to have add custom styles
@@ -417,7 +416,7 @@
 				alt_display_data.logo_image_old = alt_data.logo_image;
 
 				//Show or hide if logo switch is ON.
-				if (alt_data.logo_switch == "true") {
+				if (alt_data.logo_switch == true) {
 					$("#alt-" + alt_data.index + "-logo").removeClass("no-logo");
 					loadLogo("alt-" + alt_data.index + "-logo-image", alt_data.logo_image);
 				} else {
@@ -430,7 +429,7 @@
 				let root = document.documentElement;
 
 				//Show or hide Background
-				// if (alt_data.background_switch == "true"){
+				// if (alt_data.background_switch == true){
 				// 	root.style.setProperty('--alt-' + alt_data.index + '-background', "1");
 				// } else {
 				// 	root.style.setProperty('--alt-' + alt_data.index + '-background', "0");
@@ -468,13 +467,13 @@
 					root.style.setProperty('--alt-' + alt_data.index + '-background', "1");
 				}
 
-				if (alt_data.shadows == "false"){
+				if (alt_data.shadows == false){
 					root.style.setProperty('--alt-' + alt_data.index + '-shadows', "none");
 					root.style.setProperty('--alt-' + alt_data.index + '-shadows-graph', "none");
 				}
-				if (alt_data.shadows == "true") {
+				if (alt_data.shadows == true) {
 					root.style.setProperty('--alt-' + alt_data.index + '-shadows', "0.1rem 0.1rem 0.2rem rgba(0,0,0," + alt_data.shadow_amount + ")");
-					if (alt_data.background_switch == "false"){
+					if (alt_data.background_switch == false){
 						root.style.setProperty('--alt-' + alt_data.index + '-shadows-graph', "none");
 					} else {
 						root.style.setProperty('--alt-' + alt_data.index + '-shadows-graph', "0.1rem 0.1rem 0.2rem rgba(0,0,0," + alt_data.shadow_amount + ")");

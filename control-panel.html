@@ -17,6 +17,10 @@
 </head>
 <body class="lower-thirds-panel panel">
 <script type="module">
+    const bc = new BroadcastChannel('obs-lower-thirds-channel-to-source'); //Send to browser source
+    const bcr = new BroadcastChannel('obs-lower-thirds-channel-to-control'); //Receive from the browser source
+    const bcf = new BroadcastChannel('obs-lower-thirds-fonts-to-source'); //Send custom fonts
+
     Vue.createApp({
         data() {
             var self = this;
@@ -41,10 +45,10 @@
                     hideMemorySlotNumbers: false,
                     switchesOnLeft: false,
                     showTooltipsWithStoredContent: false,
-                    global_animation_time: null,
-                    global_active_time: null,
+                    global_animation_time: "",
+                    global_active_time: "",
                     global_lock_active: false,
-                    global_inactive_time: null,
+                    global_inactive_time: "",
                     global_oneshot: false,
                     alt_data_array: [],
                     custom_fonts: {},
@@ -126,6 +130,10 @@
                 return this.preinstalled_font_list.concat(Object.keys(this.settings.custom_fonts));
             },
         },
+        mounted() {
+            //Receive data from the source
+			bcr.onmessage = this.onReceiveDataFromSource;
+        },
         watch: {
             settings: {
                 handler(new_settings, old_settings) {
@@ -139,16 +147,10 @@
                         delete alt_data.ui;
                         // Don't store main switch
                         alt_data.switch = false;
-                        // Calculate values
-                        alt_data.name_size = 1 + alt_data.inverse_ratio * 0.1;
-					    alt_data.info_size = 2 - alt_data.inverse_ratio * 0.1;
-                        alt_data.logo_size = Number(alt_data.logo_size) * 0.25 + 3.5;
-                        alt_data.shadow_amount = Number(alt_data.shadow_amount) * 0.1;
-                        alt_data.corners = Number(alt_data.corners) * 0.25;
                     });
                     localStorage.setItem('lowerThirdsSettings', JSON.stringify(settings_copy));
 
-                    console.log(settings_copy);
+                    this.sendDataToSource();
                 },
                 deep: true,
             },
@@ -198,10 +200,10 @@
             addNewLowerThird() {
                 const newAltData = {
                     title: 'Lower Third ' + (this.settings.alt_data_array.length + 1),
-                    active_time: null,
+                    active_time: "",
                     active_time_monitor: 0,
                     align: 'left',
-                    animation_time: null,
+                    animation_time: "",
                     autoload: false,
                     autotrigger: false,
                     background_switch: true,
@@ -209,11 +211,11 @@
                     border_thickness_amount: 4,
                     corners: 0,
                     font: "'Open Sans', sans-serif",
-                    inactive_time: null,
+                    inactive_time: "",
                     inactive_time_monitor: 0,
-                    info: null,
+                    info: "",
                     info_color: '#8A8A8A',
-                    info_size: null,
+                    info_size: 1.1,
                     info_transform: false,
                     info_weight: false,
                     inverse_ratio: 9,
@@ -226,9 +228,9 @@
                     logo_switch: true,
                     margin_h: 4,
                     margin_v: 4,
-                    name: null,
+                    name: "",
                     name_color: '#F2F2F2',
-                    name_size: null,
+                    name_size: 1.9,
                     name_transform: true,
                     name_weight: true,
                     oneshot: false,
@@ -242,8 +244,6 @@
                     style_color_3: '#D54141',
                     style_color_4: '#222222',
                     switch: false,
-                    turnoff: false,
-                    waiting_time: null,
                     slots: [
                     ],
                     // UI settings: don't save to localStorage
@@ -265,7 +265,6 @@
                 });
             },
             openLogoPopup(alt_data) {
-                console.log(alt_data);
                 this.select_image_popup_open = true;
                 this.select_image_popup_source = alt_data.logo_image;
                 this.select_image_popup_image_data = alt_data;
@@ -386,6 +385,95 @@
                         alt_data.ui.logo_size_disabled = true;
                         alt_data.ui.align_center_disabled = true;
 						break;
+				}
+            },
+            sendDataToSource() {
+                var settings_copy = JSON.parse(JSON.stringify(this.settings));
+
+                // Standard Main settings values
+				if (settings_copy.global_active_time == "") {
+					settings_copy.global_active_time = 25;
+				}
+				if (settings_copy.global_inactive_time == "") {
+					settings_copy.global_inactive_time = 420;
+				}
+				if (settings_copy.global_animation_time == "") {
+					settings_copy.global_animation_time = 4;
+				}
+
+                // Global lock
+                if (settings_copy.global_lock_active) {
+					settings_copy.global_active_time = Infinity;
+				}
+
+                // Process each alt_data before sending
+                settings_copy.alt_data_array.forEach(function(alt_data, index) {
+                    alt_data.index = index;
+                    // Standard settings values
+                    if (alt_data.active_time == "") {
+                        alt_data.active_time = settings_copy.global_active_time;
+                    }
+                    if (alt_data.inactive_time == "") {
+                        alt_data.inactive_time = settings_copy.global_inactive_time;
+                    }
+                    if (alt_data.animation_time == "") {
+                        alt_data.animation_time = settings_copy.global_animation_time;
+                    }
+                    
+                    // Lock active
+                    if (settings_copy.global_lock_active || alt_data.lock_active) {
+                        alt_data.active_time = Infinity;
+                    }
+
+                    // Oneshot active
+                    if (settings_copy.global_oneshot) {
+                        alt_data.oneshot = true;
+                    }
+
+                    // Main switch off
+                    if (!settings_copy.lower_thirds_masterswitch) {
+                        alt_data.switch = false;
+                    }
+
+                    // Calculate values
+                    alt_data.name_size = 1 + alt_data.inverse_ratio * 0.1;
+                    alt_data.info_size = 2 - alt_data.inverse_ratio * 0.1;
+                    alt_data.logo_size = Number(alt_data.logo_size) * 0.25 + 3.5;
+                    alt_data.shadow_amount = Number(alt_data.shadow_amount) * 0.1;
+                    alt_data.corners = Number(alt_data.corners) * 0.25;
+
+                    // Replace boolean with real values
+                    alt_data.name_transform = "uppercase" ? alt_data.name_transform : "normal";
+                    alt_data.name_weight = "bold" ? alt_data.name_weight : "lighter";
+                    alt_data.info_transform = "uppercase" ? alt_data.info_transform : "normal";
+                    alt_data.info_weight = "bold" ? alt_data.info_weight : "lighter";
+                });
+
+                const messageToSend = {
+                    global_animation_time: settings_copy.global_animation_time,
+                    global_active_time: settings_copy.global_active_time,
+                    global_inactive_time: settings_copy.global_inactive_time,
+                    global_oneshot: settings_copy.global_oneshot,
+                    alt_data_array: settings_copy.alt_data_array
+                };
+
+                bc.postMessage(messageToSend);
+            },
+            onReceiveDataFromSource(event) {
+                const received_data = event.data;
+
+				if (received_data.resend) {
+					this.sendDataToSource();
+				} else {
+					for (var i = 0; i < this.settings.alt_data_array.length; i++) {
+						var alt_data = this.settings.alt_data_array[i];
+						var received_alt_data = received_data.alt_data_array[i];
+                        if (!received_alt_data) continue;
+						alt_data.active_time_monitor = received_alt_data.active_time_monitor;
+						alt_data.inactive_time_monitor = received_alt_data.inactive_time_monitor;
+
+                        if (received_alt_data.turnoff) alt_data.switch = false;
+					}
 				}
             },
         },
