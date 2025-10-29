@@ -893,7 +893,7 @@
         <label><div class="icon icon-search"></div></label>
         <div id="toggle-preview" :class="{ active: !expandPreviewWindow }" @click="expandPreviewWindow = !expandPreviewWindow"><div class="icon icon-chevron-down"></div></div>
         <div class="embed-container" :class="{ active: expandPreviewWindow }">
-            <!--<iframe id="myiframe" src="./browser-source.html?mode=preview" frameborder="0" allowfullscreen></iframe>// TODO: reenable preview when browser source is reworked-->
+            <iframe id="myiframe" src="browser-source.html?mode=preview" frameborder="0" allowfullscreen></iframe>
         </div>
     </div>
 </div>
