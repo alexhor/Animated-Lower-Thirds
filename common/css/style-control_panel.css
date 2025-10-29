@@ -208,6 +208,25 @@ body.browser-source.lower-thirds{
   border: 2px solid var(--main-color);
 }
 
+.delete-lower-third {
+  float: right;
+  cursor: pointer;
+  background-color: var(--main-color);
+  border-radius: 100%;
+  padding: 2px;
+}
+.delete-lower-third:focus, .delete-lower-third:hover, .delete-lower-third:active {
+  background-color: red;
+}
+.delete-lower-third > .icon {
+  width: 12px;
+  height: 12px;
+  background-color: red;
+}
+.delete-lower-third:focus > .icon, .delete-lower-third:hover > .icon, .delete-lower-third:active > .icon {
+  background-color: var(--main-color);
+}
+
 #add-new-font div {
   margin: 4px 3px 4px 5px;
   background-color: var(--main-color);

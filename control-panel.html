@@ -97,6 +97,7 @@
                         align_right_tooltip: "Align Right",
                         slot_title: "Slot Title",
                         slot_title_tooltip: "Select which slot attribute should be used as it's title",
+                        delete_tooltip: "Delete this lower third",
                     },
                 },
             };
@@ -491,6 +492,11 @@
                     bcf.postMessage({new_font_list: Object.values(this.settings.custom_fonts)});
                 }
             },
+            reallyDeleteLowerThird(index, alt_data) {
+                if (confirm("Are you sure you want to delete lower third \"" + alt_data.title + "\"? This action cannot be undone.")) {
+                    this.settings.alt_data_array.splice(index, 1);
+                }
+            },
         },
     }).mount('#alt-panel')
 </script>
@@ -606,6 +612,7 @@
                     </div>
                 </div>
                 <label class="accordion" @click="alt_data.ui.top_panel_open = !alt_data.ui.top_panel_open"></label>
+                <div class="delete-lower-third" :title="translations[selectedLanguage].delete_tooltip" @click="reallyDeleteLowerThird(index, alt_data)"><div class="icon icon-cross"></div></div>
                 <div class="top-panel" style="margin-top: 20px;">
                     <div v-show="alt_data.ui.top_panel_open" class="grid-container">
                         <div class="grid-row">
