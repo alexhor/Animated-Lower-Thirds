@@ -583,7 +583,7 @@
                     <input type="checkbox" v-model="alt_data.switch">
                     <span class="slider round"></span>
                 </label>
-                <label class="config-btn preview-btn" :title="translations[selectedLanguage].preview_tooltip">
+                <label class="config-btn preview-btn" :title="translations[selectedLanguage].preview_tooltip" v-show="settings.showPreviewWindow">
                     <input class="checkbox-storable" type="checkbox" v-model="alt_data.preview">
                     <div class="icon-btn icon icon-search"></div>
                 </label>
