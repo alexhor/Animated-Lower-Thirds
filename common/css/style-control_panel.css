@@ -277,9 +277,6 @@ body.browser-source.lower-thirds{
   padding: 0;
   display: flex;
 }
-.panel-bottom > ul > li div {
-  visibility: hidden;
-}
 .panel-bottom > ul > li {
   display: block;
   box-sizing: border-box;
@@ -287,10 +284,12 @@ body.browser-source.lower-thirds{
   border: 1px solid var(--obs-field-background);
   background-color: var(--obs-field-background);
   cursor: pointer;
-  width: 17px;
+  min-width: 17px;
+  width: auto;
   height: 17px;
   border-radius: 3px;
   margin: 0 2px 4px 2px;
+  padding: 0 2px;
 }
 .panel-bottom > ul > li.stored {
   background: #666;
@@ -299,6 +298,7 @@ body.browser-source.lower-thirds{
 .panel-bottom > ul > li.active-slot {
   background: var(--main-color);
   border: 1px solid var(--main-color);
+  color: var(--obs-background);
 }
 .panel-bottom > ul > li.custom-logo::before {
   content: '';
@@ -1125,6 +1125,10 @@ i.alt-icon {
 }
 .delete-font div:hover {
   background-color: #ffffff;
+}
+.slot-title-label {
+  line-height: 20px;
+  padding: 0 6px 0 3px;
 }
 .panel-bottom > ul.slots-wrapper {
   width: 210px;

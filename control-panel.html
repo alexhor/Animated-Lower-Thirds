@@ -42,7 +42,7 @@
                 settings: {
                     lower_thirds_masterswitch: false,
                     showPreviewWindow: false,
-                    hideMemorySlotNumbers: false,
+                    hideSlotTitle: false,
                     switchesOnLeft: false,
                     showTooltipsWithStoredContent: false,
                     global_animation_time: "",
@@ -95,6 +95,8 @@
                         align_left_tooltip: "Align Left",
                         align_center_tooltip: "Align Center",
                         align_right_tooltip: "Align Right",
+                        slot_title: "Slot Title",
+                        slot_title_tooltip: "Select which slot attribute should be used as it's title",
                     },
                 },
             };
@@ -248,6 +250,7 @@
                     style_color_3: '#D54141',
                     style_color_4: '#222222',
                     switch: false,
+                    selected_slot_title: 'index',
                     slots: [
                     ],
                     // UI settings: don't save to localStorage
@@ -321,19 +324,19 @@
                     slot.logo = alt_data.logo_image;
                 }
             },
-            slotLongPressStart(alt_data, slot, $event) {
+            slotLongPressStart(alt_data, slot, target) {
                 const self = this;
                 clearTimeout(this.longPressTimer);
-                self.longPressTarget = $event.target;
+                self.longPressTarget = target;
                 // Start a timer for long press (e.g., 800ms)
                 this.longPressTimer = setTimeout(() => {
                     self.longPressTarget.classList.add('delete');
                 }, 800);
             },
-            slotLongPressEnd(alt_data, slot, $event) {
+            slotLongPressEnd(alt_data, slot, target) {
                 const self = this;
                 // Check if the long press target is the same as the current slot
-                if (self.longPressTarget === $event.target && self.longPressTarget.classList.contains('delete')) {
+                if (self.longPressTarget === target && self.longPressTarget.classList.contains('delete')) {
                     // Long press detected, clear the slot
                     slot.name = null;
                     slot.info = null;
@@ -359,8 +362,8 @@
                 clearTimeout(this.longPressTimer);
             },
             slotLongPressCancel() {
-                if (self.longPressTarget) self.longPressTarget.classList.remove('delete');
-                self.longPressTarget = null;
+                if (this.longPressTarget) this.longPressTarget.classList.remove('delete');
+                this.longPressTarget = null;
                 clearTimeout(this.longPressTimer);
             },
             styleChange(alt_data) {
@@ -533,7 +536,7 @@
                         <div class="settings-title"></div>
                         <div class="settings-inputs">
                             <label><input type="checkbox" v-model="settings.showPreviewWindow">Enable preview window</label>
-                            <label><input type="checkbox" v-model="settings.hideMemorySlotNumbers">Hide numbers of the memory slots</label>
+                            <label><input type="checkbox" v-model="settings.hideSlotTitle">Hide title of the memory slots</label>
                             <label><input type="checkbox" v-model="settings.switchesOnLeft">Switches on the left</label>
                             <label><input type="checkbox" v-model="settings.showTooltipsWithStoredContent">Show tooltips with the stored content</label>
                         </div>
@@ -739,7 +742,17 @@
                                 </div>
                             </div>
                         </div>
-                    </div>					
+                        <div class="grid-row">
+                            <div>
+                                <label class="slot-title-label">{{ translations[selectedLanguage].slot_title }}</label>
+                                <select class="slot-title-select" v-model="alt_data.selected_slot_title" :title="translations[selectedLanguage].slot_title_tooltip" style="padding-right: 20px;">
+                                    <option value="index">Number</option>
+                                    <option value="name">Name</option>
+                                    <option value="info">Info</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="first-edit-container">
                     <div class="logo-container" @click="openLogoPopup(alt_data)" v-show="alt_data.logo_switch">
@@ -777,11 +790,11 @@
                     <div @click="alt_data.name = null; alt_data.info = null; alt_data.logo_image = null" class="clean" :title="translations[selectedLanguage].clean_inputs_tooltip"><div class="icon icon-cross"></div></div>
                     <ul class="slots-wrapper">
                         <li v-for="(slot, id) in alt_data.slots" class="slot-item"
-                            @mousedown="slotLongPressStart(alt_data, slot, $event)"
-                            @touchstart="slotLongPressStart(alt_data, slot, $event)"
-                            @mouseup="slotLongPressEnd(alt_data, slot, $event)"
+                            @mousedown="slotLongPressStart(alt_data, slot, $event.currentTarget)"
+                            @touchstart="slotLongPressStart(alt_data, slot, $event.currentTarget)"
+                            @mouseup="slotLongPressEnd(alt_data, slot, $event.currentTarget)"
                             @mouseleave="slotLongPressCancel"
-                            @touchend="slotLongPressEnd(alt_data, slot, $event)"
+                            @touchend="slotLongPressEnd(alt_data, slot, $event.currentTarget)"
                             :class="{stored: slot.name || slot.info, 'active-slot': slot.name == alt_data.name && slot.info == alt_data.info && slot.logo == alt_data.logo_image }"
                         >
                             <span class="tooltiptext" v-show="settings.showTooltipsWithStoredContent && (slot.name || slot.info)">
@@ -790,10 +803,10 @@
                                 <p>Click and hold to delete.</p>
                             </span>
 
-                            <div class="slot-number" v-show="!settings.hideMemorySlotNumbers">{{ id + 1 }}</div>
-                            <div class="slot-storable stored-name">{{ slot.name }}</div>
-                            <div class="slot-storable stored-info">{{ slot.info }}</div>
-                            <div class="slot-storable stored-logo">{{ slot.logo }}</div>
+                            <div class="slot-number" v-show="!settings.hideSlotTitle && alt_data.selected_slot_title == 'index'">{{ id + 1 }}</div>
+                            <div class="stored-name" v-show="!settings.hideSlotTitle && alt_data.selected_slot_title == 'name'">{{ slot.name }}</div>
+                            <div class="stored-info" v-show="!settings.hideSlotTitle && alt_data.selected_slot_title == 'info'">{{ slot.info }}</div>
+                            <div class="stored-logo" style="display: none;">{{ slot.logo }}</div>
                         </li>
                         <li class="slot-item empty-slot" @click="slotClick(alt_data, slot)"></li>
                     </ul>
