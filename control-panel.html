@@ -193,7 +193,9 @@
                     reader.onload = (e) => {
                         try {
                             const importedSettings = JSON.parse(e.target.result);
-                            self.settings = importedSettings;
+
+                            self.settings = importedSettings.alt_data_array ? importedSettings : self.importLegacyData(importedSettings);
+
                             self.$nextTick(() => {
                                 location.reload();
                             });
@@ -496,6 +498,119 @@
                 if (confirm("Are you sure you want to delete lower third \"" + alt_data.title + "\"? This action cannot be undone.")) {
                     this.settings.alt_data_array.splice(index, 1);
                 }
+            },
+            importLegacyData(importedSettings) {
+                // Global settings
+                const settings = {
+                    lower_thirds_masterswitch: false,
+                    showPreviewWindow: importedSettings['set-preview'] == 'true',
+                    hideSlotTitle: importedSettings['set-slot-numbers'] == 'true',
+                    switchesOnLeft: importedSettings['set-switch-position'] == 'true',
+                    showTooltipsWithStoredContent: importedSettings['set-tooltips'] == 'true',
+                    global_animation_time: Number(importedSettings['global-animation-time']),
+                    global_active_time: Number(importedSettings['global-active-time']),
+                    global_lock_active: importedSettings['global-lock-active'] == 'true',
+                    global_inactive_time: importedSettings[''],
+                    global_oneshot: importedSettings['global-oneshot'] == 'true',
+                    alt_data_array: [],
+                    custom_fonts: {},
+                };
+
+                importedSettings['sorted'] = "alt[]=3&alt[]=1&alt[]=2&alt[]=4";
+
+                const sorted = importedSettings['sorted'];
+                const numbers = sorted.match(/alt\[]=(\d+)/g)?.map(s => Number(s.split('=').pop())) || [];
+                numbers.forEach(num => {
+                    // Build a default lower third object (legacy import ordering)
+                    const alt_data = {
+                        title: importedSettings['alt-' + num + '-title'] || 'Lower Third ' + num,
+                        active_time: importedSettings['alt-' + num + '-active-time'] || "",
+                        active_time_monitor: 0,
+                        align: importedSettings['alt-' + num + '-align-center'] == 'true' ? 'center' : (importedSettings['alt-' + num + '-align-right'] == 'true' ? 'right' : 'left'),
+                        animation_time: importedSettings['alt-' + num + '-animation-time'] || "",
+                        autoload: importedSettings['alt-' + num + '-autoload'] == 'true',
+                        autotrigger: importedSettings['alt-' + num + '-autotrigger'] == 'true',
+                        background_switch: importedSettings['alt-' + num + '-background'] != 'false',
+                        border_switch: importedSettings['alt-' + num + '-border'] == 'true',
+                        border_thickness_amount: importedSettings['alt-' + num + '-border-thickness'] ? Number(importedSettings['alt-' + num + '-border-thickness']) : 4,
+                        corners: importedSettings['alt-' + num + '-corners'] ? Number(importedSettings['alt-' + num + '-corners']) : 0,
+                        font: importedSettings['alt-' + num + '-font'] || "'Open Sans', sans-serif",
+                        inactive_time: importedSettings['alt-' + num + '-inactive-time'] || "",
+                        inactive_time_monitor: 0,
+                        info: importedSettings['alt-' + num + '-info'] || "",
+                        info_color: importedSettings['alt-' + num + '-info-color'] || '#8A8A8A',
+                        info_size: 1.1,
+                        info_transform: importedSettings['alt-' + num + '-info-transform'] == 'true',
+                        info_weight: importedSettings['alt-' + num + '-info-weight'] == 'true',
+                        inverse_ratio: importedSettings['alt-' + num + '-inverse-ratio'] ? Number(importedSettings['alt-' + num + '-inverse-ratio']) : 9,
+                        jumpnext: importedSettings['alt-' + num + '-jumpnext'] == 'true',
+                        line_spacing: importedSettings['alt-' + num + '-line-spacing'] ? Number(importedSettings['alt-' + num + '-line-spacing']) : 0,
+                        lock_active: importedSettings['alt-' + num + '-lock-active'] == 'true',
+                        logo_image: importedSettings['alt-' + num + '-logo-preview'] ? importedSettings['alt-' + num + '-logo-preview'].replace('../', '') : "logos/logo_1.png",
+                        logo_default: "logos/logo_1.png",
+                        logo_size: 0,
+                        logo_switch: importedSettings['alt-' + num + '-logo'] != 'false',
+                        margin_h: importedSettings['alt-' + num + '-margin-h'] ? Number(importedSettings['alt-' + num + '-margin-h']) : 4,
+                        margin_v: importedSettings['alt-' + num + '-margin-v'] ? Number(importedSettings['alt-' + num + '-margin-v']) : 4,
+                        name: importedSettings['alt-' + num + '-name'] || "",
+                        name_color: importedSettings['alt-' + num + '-name-color'] || '#F2F2F2',
+                        name_size: 1.9,
+                        name_transform: importedSettings['alt-' + num + '-name-transform'] != 'false',
+                        name_weight: importedSettings['alt-' + num + '-name-weight'] != 'false',
+                        oneshot: importedSettings['alt-' + num + '-oneshot'] == 'true',
+                        preview: importedSettings['alt-' + num + '-preview'] == 'true',
+                        shadow: importedSettings['alt-' + num + '-shadows'] == 'true',
+                        shadow_amount: importedSettings['alt-' + num + '-shadow-amount'] ? Number(importedSettings['alt-' + num + '-shadow-amount']) : 5,
+                        size: importedSettings['alt-' + num + '-size'] ? Number(importedSettings['alt-' + num + '-size']) : 24,
+                        style: importedSettings['alt-' + num + '-style'] ? Number(importedSettings['alt-' + num + '-style']) : 1,
+                        style_color_1: importedSettings['alt-' + num + '-style-color-1'] || '#D54141',
+                        style_color_2: importedSettings['alt-' + num + '-style-color-2'] || '#222222',
+                        style_color_3: importedSettings['alt-' + num + '-style-color-3'] || '#D54141',
+                        style_color_4: importedSettings['alt-' + num + '-style-color-4'] || '#222222',
+                        switch: false,
+                        selected_slot_title: 'index',
+                        slots: [],
+                        ui: {
+                            custom_times_open: false,
+                            top_panel_open: false,
+                            show_title_edit: false,
+                            logo_disabled: false,
+                            logo_size_disabled: false,
+                            align_center_disabled: true,
+                            style_color_4_disabled: true,
+                        },
+                    };
+
+                    // Add slots
+                    let i = 1;
+                    while (true) {
+                        if (!importedSettings['alt-' + num + '-name-' + i] || !importedSettings['alt-' + num + '-info-' + i]) {
+                            break;
+                        }
+                        const slot = {
+                            name: importedSettings['alt-' + num + '-name-' + i] || null,
+                            info: importedSettings['alt-' + num + '-info-' + i] || null,
+                            logo: importedSettings['alt-' + num + '-logo-' + i] ? importedSettings['alt-' + num + '-logo-' + i].replace('../', '') : null,
+                        }
+                        alt_data.slots.push(slot);
+                        i += 1;
+                    }
+                    // Remove empty slots
+                    while (alt_data.slots.length > 0) {
+                        const lastSlot = alt_data.slots[alt_data.slots.length - 1];
+                        if (!lastSlot.name && !lastSlot.info && !lastSlot.logo) {
+                            alt_data.slots.pop();
+                        } else {
+                            break;
+                        }
+                    }
+
+                    // Make sure all style rules are followed
+                    this.styleChange(alt_data);
+                    settings.alt_data_array.push(alt_data);
+                });
+
+                return settings;
             },
         },
     }).mount('#alt-panel')
