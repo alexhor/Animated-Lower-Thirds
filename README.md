@@ -25,3 +25,16 @@ The Animated Lower Thirds source code is made available under the [MIT license](
 # Start OBS with debugging console
 `/Applications/OBS.app/Contents/MacOS/OBS --remote-debugging-port=9222 --remote-allow-origins=http://localhost:9222`
 Then console can be accessed using [http://localhost:9222/] in Chrome.
+
+
+# TODO:
+[ ] sortable
+[ ] how does browser source handle deleting a lower third while l3rds are active
+  - the one beeing deleted is currently active
+    - in the middle: shouldn't be a problem, as the others will overwrite
+    - at the end: might stay active on browser source until new l3rd is added
+  - the first one is currently active 
+  - the previous one is currently active
+  - the next one is currently active
+  - the last one is currently active
+[ ] language switcher (Main settings > system > language)
