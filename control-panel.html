@@ -33,6 +33,7 @@
                 stringifiedSettings: '',
                 expandPreviewWindow: false,
                 select_image_popup_open: false,
+                select_image_popup_default_logo: false,
                 select_image_popup_source: null,
                 select_image_popup_image_data: null,
                 longPressTimer: null,
@@ -98,6 +99,7 @@
                         slot_title: "Slot Title",
                         slot_title_tooltip: "Select which slot attribute should be used as it's title",
                         delete_tooltip: "Delete this lower third",
+                        default_logo_title: "Default Logo",
                     },
                 },
             };
@@ -274,9 +276,10 @@
                     window.jscolor.install(alt_panel);
                 });
             },
-            openLogoPopup(alt_data) {
+            openLogoPopup(alt_data, defaultLogo=false) {
                 this.select_image_popup_open = true;
-                this.select_image_popup_source = alt_data.logo_image;
+                this.select_image_popup_logo_default = defaultLogo;
+                this.select_image_popup_source = defaultLogo ? alt_data.logo_default : alt_data.logo_image;
                 this.select_image_popup_image_data = alt_data;
             },
             onLogoFileChange(event) {
@@ -293,7 +296,12 @@
                 this.select_image_popup_open = false;
                 // Update the logo_image of the alt_data with the selected image
                 if (this.select_image_popup_image_data) {
-                    this.select_image_popup_image_data.logo_image = this.select_image_popup_source;
+                    if (this.select_image_popup_logo_default) {
+                        this.select_image_popup_image_data.logo_default = this.select_image_popup_source;
+                    }
+                    else {
+                        this.select_image_popup_image_data.logo_image = this.select_image_popup_source;
+                    }
                 }
             },
             openTitleEdit(alt_data, index) {
@@ -521,6 +529,9 @@
                 const sorted = importedSettings['sorted'];
                 const numbers = sorted.match(/alt\[]=(\d+)/g)?.map(s => Number(s.split('=').pop())) || [];
                 numbers.forEach(num => {
+                    let logo_image = importedSettings['alt-' + num + '-logo-preview'].replace('../', '') || "logos/logo_1.png";
+                    if (logo_image == "default") logo_image = null;
+
                     // Build a default lower third object (legacy import ordering)
                     const alt_data = {
                         title: importedSettings['alt-' + num + '-title'] || 'Lower Third ' + num,
@@ -546,8 +557,8 @@
                         jumpnext: importedSettings['alt-' + num + '-jumpnext'] == 'true',
                         line_spacing: importedSettings['alt-' + num + '-line-spacing'] ? Number(importedSettings['alt-' + num + '-line-spacing']) : 0,
                         lock_active: importedSettings['alt-' + num + '-lock-active'] == 'true',
-                        logo_image: importedSettings['alt-' + num + '-logo-preview'] ? importedSettings['alt-' + num + '-logo-preview'].replace('../', '') : "logos/logo_1.png",
-                        logo_default: "logos/logo_1.png",
+                        logo_image: logo_image,
+                        logo_default: importedSettings['alt-' + num + '-logo-default'] ? importedSettings['alt-' + num + '-logo-default'].replace('../', '') : "logos/logo_1.png",
                         logo_size: 0,
                         logo_switch: importedSettings['alt-' + num + '-logo'] != 'false',
                         margin_h: importedSettings['alt-' + num + '-margin-h'] ? Number(importedSettings['alt-' + num + '-margin-h']) : 4,
@@ -592,6 +603,8 @@
                             info: importedSettings['alt-' + num + '-info-' + i] || null,
                             logo: importedSettings['alt-' + num + '-logo-' + i] ? importedSettings['alt-' + num + '-logo-' + i].replace('../', '') : null,
                         }
+                        if (slot.logo == "default") slot.logo = null;
+
                         alt_data.slots.push(slot);
                         i += 1;
                     }
@@ -873,12 +886,18 @@
                                     <option value="info">Info</option>
                                 </select>
                             </div>
+                            <div>
+                                <label class="logo-title-label">{{ translations[selectedLanguage].default_logo_title }}</label>
+                                <div class="logo-container logo-default-container" @click="openLogoPopup(alt_data, true)" v-show="alt_data.logo_switch">
+                                    <img class="logo-default logo-preview logo-storable alt-logo-preview"  :src="alt_data.logo_default">
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
                 <div class="first-edit-container">
                     <div class="logo-container" @click="openLogoPopup(alt_data)" v-show="alt_data.logo_switch">
-                        <img class="logo-preview logo-storable alt-logo-preview" :src="alt_data.logo_image" >
+                        <img class="logo-preview logo-storable alt-logo-preview" :src="alt_data.logo_image ? alt_data.logo_image : alt_data.logo_default">
                     </div>
                     <div class="textfields-container">
                         <input class="name" type="text" placeholder="Name" v-model="alt_data.name">

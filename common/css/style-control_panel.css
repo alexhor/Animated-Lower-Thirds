@@ -945,7 +945,6 @@ select {
 .alt-time-options {
   display: inline-flex;
   justify-content: space-between;
-  height: 23px;
 }
 .grid-row > div {
   display: inline-flex;
@@ -1145,7 +1144,7 @@ i.alt-icon {
 .delete-font div:hover {
   background-color: #ffffff;
 }
-.slot-title-label {
+.slot-title-label, .logo-title-label {
   line-height: 20px;
   padding: 0 6px 0 3px;
 }
@@ -1409,7 +1408,7 @@ i.alt-icon {
   display: flex;
 }
 .logo-container {
-  width: 96px;
+  width: 87px;
   height: 51px;
   background: var(--obs-field-background);
   border-radius: 3px;
@@ -1460,13 +1459,18 @@ i.alt-icon {
 .logo-container.hide {
   display: none;
 }
+.logo-default-container {
+  width: 51px;
+  margin: 0;
+}
+
 .alt-config-content .logo-default,
 .alt-config-content .logo-preview {
   max-height: 100%;
   max-width: 100%;
 }
 .alt-config-content .logo-default {
-  margin-left: 1px;
+  position: unset;
 }
 
 .divider {
