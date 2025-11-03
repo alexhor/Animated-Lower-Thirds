@@ -485,6 +485,11 @@ body.browser-source.lower-thirds{
 .switch.switch-left {
   float: left;
 }
+.grid-row label.switch {
+  margin-left: 3px;
+  margin-right: 4px;
+  top: 4px;
+}
 label i.fas {
     font-size: 15px;
     margin: 0 6px 0 2px;
@@ -504,7 +509,7 @@ i.fas {
   height: 0;
   margin: 0;
 }
-.slider {
+.grid-container .slider, .slider {
   position: absolute;
   cursor: pointer;
   top: 0;
@@ -943,17 +948,17 @@ select {
 }
 .grid-row,
 .alt-time-options {
-  display: inline-flex;
-  justify-content: space-between;
+  display: block;
 }
 .grid-row > div {
-  display: inline-flex;
+  display: inline-block;
 }
 .grid-container * { 
- position: relative;
+  position: relative;
+  vertical-align: top;
 }
 .font-config.group {
-    min-width: 143px;
+  min-width: 143px;
 }
 /*********************************
 **           PREVIEW            **
@@ -1144,9 +1149,20 @@ i.alt-icon {
 .delete-font div:hover {
   background-color: #ffffff;
 }
-.slot-title-label, .logo-title-label {
+.slot-title-label,
+.logo-title-label,
+.title-label {
   line-height: 20px;
   padding: 0 6px 0 3px;
+}
+.logo-title-label {
+  float: right;
+}
+.title-label.disabled {
+  color: #666666;
+}
+.title-label.clickable {
+  cursor: pointer;
 }
 .panel-bottom > ul.slots-wrapper {
   width: 210px;
@@ -1462,6 +1478,13 @@ i.alt-icon {
 .logo-default-container {
   width: 51px;
   margin: 0;
+}
+
+.default-logo-panel {
+  float: right;
+}
+.default-logo-panel, .default-logo-panel * {
+  margin: 0 0 0 auto;
 }
 
 .alt-config-content .logo-default,

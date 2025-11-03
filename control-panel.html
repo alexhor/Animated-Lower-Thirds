@@ -99,7 +99,9 @@
                         slot_title: "Slot Title",
                         slot_title_tooltip: "Select which slot attribute should be used as it's title",
                         delete_tooltip: "Delete this lower third",
-                        default_logo_title: "Default Logo",
+                        default_logo_title: "Default Logo:",
+                        slot_title_max_length: "Slot Title Max Length",
+                        slot_title_max_length_tooltip: "Maximum length of the slot title in slot selector.",
                     },
                 },
             };
@@ -256,6 +258,8 @@
                     style_color_4: '#222222',
                     switch: false,
                     selected_slot_title: 'index',
+                    slot_title_max_length_active: false,
+                    slot_title_max_length: 10,
                     slots: [
                     ],
                     // UI settings: don't save to localStorage
@@ -580,6 +584,8 @@
                         style_color_4: importedSettings['alt-' + num + '-style-color-4'] || '#222222',
                         switch: false,
                         selected_slot_title: 'index',
+                        slot_title_max_length_active: false,
+                        slot_title_max_length: 10,
                         slots: [],
                         ui: {
                             custom_times_open: false,
@@ -886,10 +892,24 @@
                                     <option value="info">Info</option>
                                 </select>
                             </div>
-                            <div>
-                                <label class="logo-title-label">{{ translations[selectedLanguage].default_logo_title }}</label>
+
+                            <div class="default-logo-panel">
                                 <div class="logo-container logo-default-container" @click="openLogoPopup(alt_data, true)" v-show="alt_data.logo_switch">
                                     <img class="logo-default logo-preview logo-storable alt-logo-preview"  :src="alt_data.logo_default">
+                                </div>
+                            </div>
+                            <label class="logo-title-label">{{ translations[selectedLanguage].default_logo_title }}</label>
+                            
+                            <div :title="translations[selectedLanguage].slot_title_max_length_tooltip">
+                                <label class="switch switch-left"><input :disabled="alt_data.selected_slot_title == 'index'" :id="'alt-' + index + '-slot-title-max-length-active'" type="checkbox" v-model="alt_data.slot_title_max_length_active"><span class="slider round"></span></label>
+                                <label class="title-label clickable" :class="{disabled: !alt_data.slot_title_max_length_active || alt_data.selected_slot_title == 'index'}" :for="'alt-' + index + '-slot-title-max-length-active'">{{ translations[selectedLanguage].slot_title_max_length }}</label>
+                                <div class="number-input" >
+                                    <input v-model="alt_data.slot_title_max_length"
+                                        class="storable" min="1" type="number"
+                                        :class="{disabled: !alt_data.slot_title_max_length_active || alt_data.selected_slot_title == 'index'}"
+                                        :disabled="!alt_data.slot_title_max_length_active || alt_data.selected_slot_title == 'index'">
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepDown(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="down"></button>
+                                    <button onclick="this.parentNode.querySelector('input[type=number]').stepUp(); this.parentNode.querySelector('input[type=number]').dispatchEvent(new Event('input'))" class="up"></button>
                                 </div>
                             </div>
                         </div>
@@ -945,7 +965,9 @@
                             </span>
 
                             <div class="slot-number" v-show="!settings.hideSlotTitle && alt_data.selected_slot_title == 'index'">{{ id + 1 }}</div>
-                            <div class="stored-name" v-show="!settings.hideSlotTitle && alt_data.selected_slot_title == 'name'">{{ slot.name }}</div>
+                            <div class="stored-name" v-show="!settings.hideSlotTitle && alt_data.selected_slot_title == 'name'">
+                                {{ alt_data.slot_title_max_length_active ? (slot.name || '').slice(0, alt_data.slot_title_max_length) : slot.name }}
+                            </div>
                             <div class="stored-info" v-show="!settings.hideSlotTitle && alt_data.selected_slot_title == 'info'">{{ slot.info }}</div>
                             <div class="stored-logo" style="display: none;">{{ slot.logo }}</div>
                         </li>
