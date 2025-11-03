@@ -475,8 +475,6 @@ body {
 	min-width: fit-content;
 }
 .logo img {
-    /* max-height: 3.5em; */
-    max-height: var(--alt-1-logo-size);
     display: flex;
 	position: relative;
 	filter: blur(0);
