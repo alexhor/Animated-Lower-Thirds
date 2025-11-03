@@ -478,6 +478,10 @@
                     alt_data.name_weight = "bold" ? alt_data.name_weight : "lighter";
                     alt_data.info_transform = "uppercase" ? alt_data.info_transform : "normal";
                     alt_data.info_weight = "bold" ? alt_data.info_weight : "lighter";
+
+                    if (alt_data.logo_image == null) {
+                        alt_data.logo_image = alt_data.logo_default;
+                    }
                 });
 
                 const messageToSend = {
