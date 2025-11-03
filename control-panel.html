@@ -260,6 +260,7 @@
                     selected_slot_title: 'index',
                     slot_title_max_length_active: false,
                     slot_title_max_length: 10,
+                    slot_loaded_index: null,
                     slots: [
                     ],
                     // UI settings: don't save to localStorage
@@ -317,7 +318,7 @@
                     }
                 });
             },
-            slotClick(alt_data, slot) {
+            slotClick(alt_data, slot, user_click=true) {
                 if (this.longPressTarget && this.longPressTarget.classList.contains('delete')) return;
 
                 if (!slot) {
@@ -332,9 +333,13 @@
                     alt_data.info = slot.info;
                     alt_data.logo_image = slot.logo;
 
-                    if (alt_data.autotrigger) {
+                    if (alt_data.autotrigger && user_click) {
                         alt_data.switch = true;
                     }
+
+                    // Get slot index
+                    const slotIndex = alt_data.slots.indexOf(slot);
+                    alt_data.slot_loaded_index = slotIndex;
                 }
                 else {
                     // Empty slot clicked, load current alt_data into it
@@ -499,7 +504,20 @@
 						alt_data.active_time_monitor = received_alt_data.active_time_monitor;
 						alt_data.inactive_time_monitor = received_alt_data.inactive_time_monitor;
 
-                        if (received_alt_data.turnoff) alt_data.switch = false;
+                        if (received_alt_data.turnoff) {
+                            alt_data.switch = false;
+                            if (alt_data.autoload) {
+                                if (alt_data.slot_loaded_index != null) {
+                                    let next_index = (alt_data.slot_loaded_index + 1) % alt_data.slots.length;
+                                    alt_data.slot_loaded_index = next_index;
+                                } else {
+                                    alt_data.slot_loaded_index = 0;
+                                }
+
+                                
+                                this.slotClick(alt_data, alt_data.slots[alt_data.slot_loaded_index], false);
+                            }
+                        }
 					}
 				}
             },
@@ -590,6 +608,7 @@
                         selected_slot_title: 'index',
                         slot_title_max_length_active: false,
                         slot_title_max_length: 10,
+                        slot_loaded_index: null,
                         slots: [],
                         ui: {
                             custom_times_open: false,
