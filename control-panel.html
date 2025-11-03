@@ -331,6 +331,10 @@
                     alt_data.name = slot.name;
                     alt_data.info = slot.info;
                     alt_data.logo_image = slot.logo;
+
+                    if (alt_data.autotrigger) {
+                        alt_data.switch = true;
+                    }
                 }
                 else {
                     // Empty slot clicked, load current alt_data into it
