@@ -995,7 +995,9 @@
                             <div class="stored-name" v-show="!settings.hideSlotTitle && alt_data.selected_slot_title == 'name'">
                                 {{ alt_data.slot_title_max_length_active ? (slot.name || '').slice(0, alt_data.slot_title_max_length) : slot.name }}
                             </div>
-                            <div class="stored-info" v-show="!settings.hideSlotTitle && alt_data.selected_slot_title == 'info'">{{ slot.info }}</div>
+                            <div class="stored-info" v-show="!settings.hideSlotTitle && alt_data.selected_slot_title == 'info'">
+                                {{ alt_data.slot_title_max_length_active ? (slot.info || '').slice(0, alt_data.slot_title_max_length) : slot.info }}
+                            </div>
                             <div class="stored-logo" style="display: none;">{{ slot.logo }}</div>
                         </li>
                         <li class="slot-item empty-slot" @click="slotClick(alt_data, slot)"></li>
